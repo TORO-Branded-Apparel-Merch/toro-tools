@@ -23,21 +23,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#BC112A">
+<meta name="theme-color" content="#3B291F">
 <title>GSI Order Tracker</title>
 <!-- ADOBE FONTS (optional): same as the Showcase app. Paste your Latienne Pro kit embed here to get the serif headlines.
 <link rel="stylesheet" href="https://use.typekit.net/KIT_ID.css">
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Archivo+Narrow:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1a1a1f; --paper:#F5F5F7; --card:#fff;
-    --lanyard:#BC112A; --lanyard-dark:#9e0f22;
-    --red-gradient:linear-gradient(160deg,#BC112A 0%,#E9553A 100%);
-    --red-light:#fff0f2;
-    --tag:#ffd54f; --ok:#1a7f4b; --ok-light:#e6f4ec;
+    --ink:#3B291F; --paper:#F1E8DC; --card:#FFFCF7;
+    --lanyard:#7A1231; --lanyard-dark:#5E0D25;
+    --red-gradient:#7A1231;
+    --red-light:#F6E7EA;
+    --tag:#C9A27E; --ok:#1a7f4b; --ok-light:#e6f4ec;
     --warn:#7a5400; --warn-light:#fff4d6;
     --danger:#b3261e; --danger-light:#fdecea;
-    --line:#E2E3E6; --mut:#6b6f76;
+    --line:#E4D8C8; --mut:#6F5E52;
     --headline:"latienne-pro",Georgia,"Times New Roman",serif;
     --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:28px; --sp-7:40px;
     --fs-xs:11.5px; --fs-sm:13px; --fs-base:15px; --fs-md:16px; --fs-lg:18px; --fs-xl:21px;
@@ -47,6 +50,7 @@
     --shadow-lg:0 14px 36px rgba(20,20,30,.18);
     --dur-fast:120ms; --dur-base:200ms; --ease:cubic-bezier(.2,.7,.3,1);
   }
+  :root{--espresso:#3B291F;--oat:#F1E8DC;--garnet:#7A1231;--dusty:#7897A3;--camel:#C9A27E;--headline:"Playfair Display",Georgia,serif;--label:"Archivo Narrow","Arial Narrow",Arial,sans-serif;}
   *{box-sizing:border-box;}
   [hidden]{display:none !important;}
   html{-webkit-text-size-adjust:100%;}
@@ -338,6 +342,15 @@
     .grid2{grid-template-columns:1fr;}
   }
 </style>
+<style id="brand-2026">
+  /* 2026 brand layer: espresso header + dusty blue rule, Figtree body, Playfair Display titles */
+  body{font-family:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;}
+  .header,.hd,body>header,.wrap>header,.app>header{background:var(--espresso)!important;color:var(--oat)!important;border-bottom:4px solid var(--dusty)!important;}
+  .header h1,.hd h1,header h1,.gate-box h2{font-family:var(--headline);font-weight:900;letter-spacing:0;}
+  .header h1,.hd h1,header h1{color:var(--oat);}
+  .header-right,.header-right strong{color:var(--oat)!important;}
+</style>
+<meta name="build" content="2026.11.30-a">
 </head>
 <body>
 
@@ -418,7 +431,7 @@ const EMAILJS_CONFIG = { serviceId: "Operations", templateId: "template_1rn7bqs"
 'use strict';
 
 /* ---------- version ---------- */
-const APP_VERSION = 'v1.2';
+const APP_VERSION = 'v1.3';
 
 /* ---------- constants ---------- */
 const COLL = { orders:'gsi_orders', settings:'gsi_settings', log:'gsi_emailLog' };

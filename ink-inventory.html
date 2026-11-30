@@ -3,21 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <title>TORO Color System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Archivo+Narrow:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
   :root{
     /* brand tokens, matched to reference site */
-    --ink-black:#1a1a1f;
-    --paper:#F5F5F7;
-    --panel:#fff;
-    --ink-red:#BC112A;
-    --ink-red-dark:#9e0f22;
-    --red-gradient:linear-gradient(160deg,#BC112A 0%,#E9553A 100%);
-    --red-light:#fff0f2;
-    --line:#E2E3E6;
-    --line-strong:#cfd1d6;
-    --muted:#6b6f76;
+    --ink-black:#3B291F;
+    --paper:#F1E8DC;
+    --panel:#FFFCF7;
+    --ink-red:#7A1231;
+    --ink-red-dark:#5E0D25;
+    --red-gradient:#7A1231;
+    --red-light:#F6E7EA;
+    --line:#E4D8C8;
+    --line-strong:#CDBBA6;
+    --muted:#6F5E52;
     --ok:#1a7f4b;
     --low:#b3861e;
     --out:#b3261e;
@@ -31,6 +34,7 @@
     --dur-fast:120ms; --dur-base:200ms; --ease:cubic-bezier(.2,.7,.3,1);
     --headline:'Fraunces',Georgia,'Times New Roman',serif;
   }
+  :root{--espresso:#3B291F;--oat:#F1E8DC;--garnet:#7A1231;--dusty:#7897A3;--camel:#C9A27E;--headline:"Playfair Display",Georgia,serif;--label:"Archivo Narrow","Arial Narrow",Arial,sans-serif;}
   *{box-sizing:border-box;}
   body{
     margin:0;
@@ -119,7 +123,7 @@
     color:var(--ink-red-dark);
     font-weight:600;
     text-decoration:none;
-    border-bottom:1.5px solid rgba(188,17,42,.35);
+    border-bottom:1.5px solid rgba(122,18,49,.35);
     transition:border-color var(--dur-fast) var(--ease);
   }
   .tool-links a:hover{border-color:var(--ink-red-dark);}
@@ -413,6 +417,15 @@
     .stamp{text-align:left;}
   }
 </style>
+<style id="brand-2026">
+  /* 2026 brand layer: espresso header + dusty blue rule, Figtree body, Playfair Display titles */
+  body{font-family:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;}
+  .header,.hd,body>header,.wrap>header,.app>header{background:var(--espresso)!important;color:var(--oat)!important;border-bottom:4px solid var(--dusty)!important;}
+  .header h1,.hd h1,header h1,.gate-box h2{font-family:var(--headline);font-weight:900;letter-spacing:0;}
+  .header h1,.hd h1,header h1{color:var(--oat);}
+  .header-right,.header-right strong{color:var(--oat)!important;}
+</style>
+<meta name="build" content="2026.11.30-a">
 </head>
 <body>
 
@@ -897,7 +910,7 @@ function openAdd(){
   document.getElementById('saveBtn').textContent = 'Save ink';
   document.getElementById('addForm').reset();
   document.getElementById('editId').value='';
-  document.getElementById('fColor').value = '#BC112A';
+  document.getElementById('fColor').value = '#7A1231';
   document.getElementById('fHex').value = '';
   document.getElementById('addOverlay').classList.add('open');
 }
@@ -915,7 +928,7 @@ window.editInk = function(id){
   document.getElementById('editId').value = ink.id;
   document.getElementById('fName').value = ink.name;
   document.getElementById('fPms').value = ink.pms||'';
-  document.getElementById('fColor').value = ink.hex || '#BC112A';
+  document.getElementById('fColor').value = ink.hex || '#7A1231';
   document.getElementById('fHex').value = ink.hex || '';
   document.getElementById('fCategory').value = ink.category||'';
   document.getElementById('fQty').value = ink.qty;
