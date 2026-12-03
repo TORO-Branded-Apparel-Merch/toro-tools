@@ -212,7 +212,7 @@ const PW_KEY = 'toro_pw_stephen';
 const LOCK_KEY = 'toro_lock_stephen';
 const ATTEMPTS_KEY = 'toro_attempts_stephen';
 const DEFAULT_PW = 'Toro#Bx4nR';
-const PORTAL_VERSION = 'v2.41';
+const PORTAL_VERSION = 'v2.42';
 const FB_PATH = 'quotes/' + REP_LOWER;
 
 function bamAlert(msg, cb) {
@@ -783,11 +783,19 @@ function render() {
 
   const totalSell = all.reduce((a,q)=>a+quoteTotal(q,'sell'),0);
   const totalComm = all.reduce((a,q)=>a+finalRepComm(q),0);
+  // v2.42: sales totals across every stage, not just active
+  const unpaidSell = unpaid.reduce((a,q)=>a+quoteTotal(q,'sell'),0);
+  const paidSell = paidOnly.reduce((a,q)=>a+quoteTotal(q,'sell'),0);
+  const allSell = totalSell + unpaidSell + paidSell;
+  const _card=(v,l)=>'<div class="summary-card"><div class="sc-val">'+v+'</div><div class="sc-lbl">'+l+'</div></div>';
   document.getElementById('summary-cards').innerHTML =
-    '<div class="summary-card"><div class="sc-val">'+all.length+'</div><div class="sc-lbl">Active quotes</div></div>'+
-    '<div class="summary-card"><div class="sc-val">'+fmt(totalSell)+'</div><div class="sc-lbl">Total sell</div></div>'+
-    '<div class="summary-card"><div class="sc-val">'+fmt(totalComm)+'</div><div class="sc-lbl">Est. commission</div></div>'+
-    '<div class="summary-card"><div class="sc-val">'+archived.length+'</div><div class="sc-lbl">Submitted</div></div>';
+    _card(all.length,'Active quotes')+
+    _card(fmt(totalSell),'Active sell')+
+    _card(fmt(totalComm),'Est. commission')+
+    _card(archived.length,'Submitted + paid')+
+    _card(fmt(unpaidSell),'Submitted sell, awaiting payment ('+unpaid.length+')')+
+    _card(fmt(paidSell),'Paid sell ('+paidOnly.length+')')+
+    _card(fmt(allSell),'Total sales, all orders ('+everything.length+')');
 
   const sr=document.getElementById('section-ready');
   const sac=document.getElementById('section-active');
@@ -992,6 +1000,12 @@ function downloadReport() {
         ${clients.map(c=>`<option value="${c}">${c}</option>`).join('')}
       </select>
     </div>
+    <div style="margin-bottom:16px">
+      <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Include orders</label>
+      <label style="display:block;font-size:13px;margin-bottom:4px;cursor:pointer"><input type="checkbox" id="rpt-inc-active" checked> Active + Ready for Submission</label>
+      <label style="display:block;font-size:13px;margin-bottom:4px;cursor:pointer"><input type="checkbox" id="rpt-inc-submitted" checked> Submitted / approved, awaiting payment</label>
+      <label style="display:block;font-size:13px;cursor:pointer"><input type="checkbox" id="rpt-inc-paid" checked> Paid</label>
+    </div>
     <div style="display:flex;gap:8px">
       <button onclick="runReport()" style="flex:1;padding:9px;background:#7A1231;color:#fff;font-weight:700;border:none;border-radius:6px;cursor:pointer;font-size:13px">Download Excel</button>
       <button onclick="document.getElementById('report-modal').style.display='none'" style="flex:1;padding:9px;background:#f0f0f0;font-weight:700;border:none;border-radius:6px;cursor:pointer;font-size:13px">Cancel</button>
@@ -1003,8 +1017,17 @@ function runReport() {
   const dateFrom=document.getElementById('rpt-from')?.value||'';
   const dateTo=document.getElementById('rpt-to')?.value||'';
   const clientFilter=document.getElementById('rpt-client')?.value||'';
+  const incGroups={
+    active:document.getElementById('rpt-inc-active')?.checked!==false,
+    submitted:document.getElementById('rpt-inc-submitted')?.checked!==false,
+    paid:document.getElementById('rpt-inc-paid')?.checked!==false
+  };
+  if(!incGroups.active&&!incGroups.submitted&&!incGroups.paid){bamAlert('Pick at least one group of orders to include.');return;}
   let filtered=quotes.filter(q=>{
     if(clientFilter&&(q.clientCompany||q.clientName||'')!==clientFilter) return false;
+    const _ws=q.workflowStatus||'active';
+    const _grp=_ws==='paid'?'paid':(['submittedCommission','submitted','approvedForPayment'].includes(_ws)?'submitted':'active');
+    if(!incGroups[_grp]) return false;
     if(dateType&&(dateFrom||dateTo)){
       let dv=dateType==='quoteDate'?(q.quoteDate||q.exportedAt||''):dateType==='ihd'?(q.ihd||''):(q.commissionReport||'');
       if(!dv) return false;
