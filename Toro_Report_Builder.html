@@ -206,7 +206,7 @@ tbody tr:hover { background: #fafafa; }
   .header h1,.hd h1,header h1{color:var(--oat);}
   .header-right,.header-right strong{color:var(--oat)!important;}
 </style>
-<meta name="build" content="2026.11.30-a">
+<meta name="build" content="2026.12.07-a">
 </head>
 <body>
 
@@ -226,6 +226,7 @@ tbody tr:hover { background: #fafafa; }
     <div style="font-size:11px;color:#999;margin-top:4px;">Accepts the Printavo .xlsx export or .csv - no conversion needed</div>
     <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display:none;">
   </div>
+  <div id="skipReport" style="display:none;"></div>
 
   <div id="mainUI" style="display:none;">
 
@@ -955,10 +956,34 @@ function toDate(v) {
     return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
   }
   if (typeof v === 'string' && v) {
-    const parts = v.split(' ')[0].split('-');
-    if (parts.length === 3) return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+    const t = v.trim();
+    // 12/2/2026 or 12/02/26 (US style)
+    const us = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if (us) {
+      let yr = parseInt(us[3]); if (yr < 100) yr += 2000;
+      return new Date(yr, parseInt(us[1]) - 1, parseInt(us[2]));
+    }
+    // 2026-12-02, 2026-12-02 10:30, 2026-12-02T10:30:00
+    const parts = t.split(/[ T]/)[0].split('-');
+    if (parts.length === 3 && !isNaN(parseInt(parts[0]))) return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
   }
   return null;
+}
+
+// v2.10: dollar amounts can arrive as "$1,234.50" text; plain parseFloat turns that into 1 or NaN
+function toNum(v) {
+  if (typeof v === 'number') return v;
+  const t = String(v == null ? '' : v).trim();
+  if (!t) return 0;
+  const neg = /^\(.*\)$/.test(t) || /^-/.test(t);
+  const n = parseFloat(t.replace(/[^0-9.]/g, ''));
+  return isNaN(n) ? NaN : (neg ? -n : n);
+}
+
+// v2.10: match the Owner column to a listed rep ignoring case and stray spaces
+function canonOwner(v) {
+  const t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase();
+  return VALID_REPS.find(r => r.toLowerCase() === t) || '';
 }
 
 function toBool(v) {
@@ -982,18 +1007,26 @@ function hdrVal(row, ...names) {
   return undefined;
 }
 
+// v2.10: one place that says WHY a row is kept or dropped ('' = keep). The upload
+// screen uses the same function to list what was skipped, so nothing disappears silently.
+function skipReason(row, mode = 'active') {
+  const status = String(row['Invoice Status'] || '').trim();
+  const isArchived = /archiv/i.test(status); // Archived Quotes, Merch Store archives
+  if (mode === 'archived' ? !isArchived : isArchived) return mode === 'archived' ? 'Not archived' : 'Archived status';
+  if (!canonOwner(row['Owner'])) return 'Owner is not a listed rep';
+  if (!row['Customer Company'] || !String(row['Customer Company']).trim()) return 'Customer Company is blank';
+  const amt = toNum(row['Total']);
+  if (isNaN(amt)) return 'Total is not a number';
+  if (amt <= 0) return 'Total is $0 or less';
+  const d = toDate(row['Invoice Date']);
+  if (!d) return 'Invoice Date missing or unreadable';
+  if (d.getFullYear() < 2020 || d.getFullYear() > 2030) return 'Invoice Date out of range';
+  return '';
+}
+
 function cleanAndNormalize(rawData, mode = 'active') {
   return rawData
-    .filter(row => {
-      const status = String(row['Invoice Status'] || '').trim();
-      const isArchived = /archiv/i.test(status); // Archived Quotes, Merch Store archives
-      if (mode === 'archived' ? !isArchived : isArchived) return false;
-      if (!VALID_REPS.includes(String(row['Owner'] || '').trim())) return false;
-      if (!row['Customer Company'] || !String(row['Customer Company']).trim()) return false;
-      const amt = parseFloat(row['Total'] || 0);
-      if (isNaN(amt) || amt <= 0) return false;
-      return true;
-    })
+    .filter(row => !skipReason(row, mode))
     .map(row => {
       const date = toDate(row['Invoice Date']);
       if (!date) return null;
@@ -1005,8 +1038,8 @@ function cleanAndNormalize(rawData, mode = 'active') {
         client_name: String(row['Customer Company']).trim(),
         client_full_name: row['Customer Full Name'] ? String(row['Customer Full Name']).trim() : '',
         client_email: String(row['Customer Email'] || ''),
-        rep: String(row['Owner']).trim(),
-        total: parseFloat(row['Total']),
+        rep: canonOwner(row['Owner']),
+        total: toNum(row['Total']),
         product: String(row['Nickname'] || '(none)'),
         status: String(row['Invoice Status'] || '').trim(),
         year, month, quarter: Math.floor(month / 3) + 1,
@@ -2320,6 +2353,53 @@ function renderAllPanels() {
   document.getElementById('mainUI').style.display = 'block';
 }
 
+
+// v2.10: after every upload, say exactly which rows were NOT loaded and why.
+let _skippedForCsv = [];
+function showSkipReport(raw) {
+  const box = document.getElementById('skipReport');
+  if (!box) return;
+  const esc = t => String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const need = ['Invoice #','Owner','Customer Company','Total','Invoice Date','Invoice Status'];
+  const cols = raw.length ? Object.keys(raw[0]).map(k => k.toLowerCase()) : [];
+  const missingCols = need.filter(n => !cols.includes(n.toLowerCase()));
+  const counts = {}, listed = [];
+  raw.forEach(row => {
+    const why = skipReason(row, 'active');
+    if (!why) return;
+    counts[why] = (counts[why] || 0) + 1;
+    if (why !== 'Archived status') listed.push({ why, row });
+  });
+  // rows owned by a listed rep come first, they are the ones that matter
+  listed.sort((x, y) => (x.why === 'Owner is not a listed rep') - (y.why === 'Owner is not a listed rep'));
+  _skippedForCsv = listed;
+  const loaded = raw.length - Object.values(counts).reduce((a, b) => a + b, 0);
+  const summary = Object.keys(counts).sort((a, b) => counts[b] - counts[a])
+    .map(k => `<li><strong>${counts[k].toLocaleString()}</strong> ${esc(k)}${k === 'Archived status' ? ' (expected)' : ''}</li>`).join('');
+  const rowsHtml = listed.slice(0, 150).map(({ why, row }) =>
+    `<tr><td>${esc(row['Invoice #'])}</td><td>${esc(row['Customer Company'])}</td><td>${esc(row['Owner'])}</td><td>${esc(row['Invoice Status'])}</td><td style="text-align:right">${esc(row['Total'])}</td><td>${esc(why)}</td></tr>`).join('');
+  box.style.display = 'block';
+  box.innerHTML = `<div style="border:1px solid #E4D8C8;background:#FFFCF7;border-radius:8px;padding:12px 14px;margin:10px 0;font-size:12px;">
+    <div style="font-weight:700;margin-bottom:6px;">Upload check: ${loaded.toLocaleString()} of ${raw.length.toLocaleString()} rows loaded</div>
+    ${missingCols.length ? `<div style="color:#7A1231;font-weight:700;margin-bottom:6px;">Missing column(s) in this file: ${esc(missingCols.join(', '))}. Rows can't load without them.</div>` : ''}
+    <ul style="margin:0 0 8px 18px;padding:0;">${summary || '<li>Nothing skipped</li>'}</ul>
+    ${listed.length ? `<div style="margin-bottom:6px;"><button onclick="downloadSkipped()" style="padding:5px 10px;border:1px solid #3B291F;background:#fff;border-radius:6px;cursor:pointer;font-size:12px;">Download skipped rows (CSV)</button>
+    <span style="color:#6F5E52;margin-left:6px;">${listed.length.toLocaleString()} skipped for a reason other than Archived${listed.length > 150 ? ' (first 150 shown)' : ''}</span></div>
+    <div style="max-height:240px;overflow:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr style="text-align:left;border-bottom:1px solid #E4D8C8"><th>Invoice #</th><th>Company</th><th>Owner</th><th>Status</th><th style="text-align:right">Total</th><th>Why skipped</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>` : ''}
+  </div>`;
+}
+
+function downloadSkipped() {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const lines = [['Invoice #','Company','Owner','Status','Total','Invoice Date','Why skipped'].map(q).join(',')];
+  _skippedForCsv.forEach(({ why, row }) => lines.push([row['Invoice #'], row['Customer Company'], row['Owner'], row['Invoice Status'], row['Total'], row['Invoice Date'], why].map(q).join(',')));
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'skipped_rows_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+}
+
 function processFile(file) {
   const isXlsx = /\.xlsx?$/i.test(file.name);
   const reader = new FileReader();
@@ -2340,6 +2420,7 @@ function processFile(file) {
         raw = parseCSV(e.target.result);
       }
       const newData = cleanAndNormalize(raw);
+      showSkipReport(raw);
       if (!newData.length) { alert('No valid data found'); return; }
       // v2.4: archived rows (Archived Quote etc.) sync to their own doc for the
       // Weekly Cheat Sheet - kept OUT of the main dataset so no report totals change
