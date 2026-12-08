@@ -80,7 +80,7 @@ a { color:#2f6fb2; text-decoration:none; }
   .header h1,.hd h1,header h1{color:var(--oat);}
   .header-right,.header-right strong{color:var(--oat)!important;}
 </style>
-<meta name="build" content="2026.11.30-a">
+<meta name="build" content="2026.12.08-a">
 </head>
 <body>
 
@@ -107,6 +107,8 @@ a { color:#2f6fb2; text-decoration:none; }
       </div>
       <div style="font-size:11px;color:#999;" id="ytdNote"></div>
     </div>
+
+    <div id="skippedCard"></div>
 
     <div class="kpis" id="kpiRow"></div>
 
@@ -547,6 +549,7 @@ async function loadData() {
   allData = result.data;
   cloudMeta = result.meta;
   await loadGoals();
+  await loadSkipped();
   document.getElementById('headerSub').textContent = 'Data updated ' + new Date(cloudMeta.updatedAt).toLocaleDateString();
   setCloudStatus(`${allData.length.toLocaleString()} orders loaded - updated ${new Date(cloudMeta.updatedAt).toLocaleString()} (updated via the Report Builder)`);
   if (myRep) startDash(); else showPicker();
@@ -586,7 +589,34 @@ function startDash() {
 
 function curYear() { return parseInt(document.getElementById('yearSel').value); }
 
-function renderAll() { renderKPIs(); renderMonthly(); renderFunnel(); renderClients(); renderOrders(); renderGoal(); updatePrintHeader(); }
+// v2.11: orders from the last Printavo upload that were NOT loaded, with the reason
+let skippedRows = [];
+async function loadSkipped() {
+  skippedRows = [];
+  try {
+    if (!cloudEnabled()) return;
+    const d = await db.collection(CLOUD_COLLECTION).doc('skipped').get();
+    if (d.exists) skippedRows = JSON.parse(d.data().rows || '[]');
+  } catch (e) { console.error('Skipped list load failed (non-fatal):', e); }
+}
+
+function renderSkipped() {
+  const box = document.getElementById('skippedCard');
+  if (!box) return;
+  const norm = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const me = norm(myRep), parts = me.split(' ');
+  const mine = skippedRows.filter(r => { const o = norm(r[2]); return o === me || (parts.length > 1 && parts.every(p => o.includes(p))); });
+  if (!mine.length) { box.innerHTML = ''; return; }
+  const esc = t => String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  box.innerHTML = `<div class="card" style="border-left:4px solid #7A1231;">
+    <div style="font-weight:700;margin-bottom:4px;">Not showing in this report (${mine.length})</div>
+    <div style="font-size:12px;color:#6F5E52;margin-bottom:8px;">These orders were in the last Printavo upload but were left out. Fix the reason in Printavo and they will show after the next upload.</div>
+    <div style="overflow:auto;max-height:260px;"><table style="width:100%;border-collapse:collapse;font-size:12px;">
+    <thead><tr style="text-align:left;border-bottom:1px solid #E4D8C8"><th>Invoice #</th><th>Company</th><th>Status</th><th style="text-align:right">Total</th><th>Why</th></tr></thead>
+    <tbody>${mine.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1]) || '<em>(blank)</em>'}</td><td>${esc(r[3])}</td><td style="text-align:right">${esc(r[4])}</td><td>${esc(r[6])}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function renderAll() { renderSkipped(); renderKPIs(); renderMonthly(); renderFunnel(); renderClients(); renderOrders(); renderGoal(); updatePrintHeader(); }
 
 function renderFunnel() {
   const y = curYear();

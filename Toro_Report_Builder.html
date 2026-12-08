@@ -206,7 +206,7 @@ tbody tr:hover { background: #fafafa; }
   .header h1,.hd h1,header h1{color:var(--oat);}
   .header-right,.header-right strong{color:var(--oat)!important;}
 </style>
-<meta name="build" content="2026.12.07-a">
+<meta name="build" content="2026.12.08-a">
 </head>
 <body>
 
@@ -2373,6 +2373,7 @@ function showSkipReport(raw) {
   // rows owned by a listed rep come first, they are the ones that matter
   listed.sort((x, y) => (x.why === 'Owner is not a listed rep') - (y.why === 'Owner is not a listed rep'));
   _skippedForCsv = listed;
+  window._skipListed = listed;
   const loaded = raw.length - Object.values(counts).reduce((a, b) => a + b, 0);
   const summary = Object.keys(counts).sort((a, b) => counts[b] - counts[a])
     .map(k => `<li><strong>${counts[k].toLocaleString()}</strong> ${esc(k)}${k === 'Archived status' ? ' (expected)' : ''}</li>`).join('');
@@ -2387,6 +2388,20 @@ function showSkipReport(raw) {
     <span style="color:#6F5E52;margin-left:6px;">${listed.length.toLocaleString()} skipped for a reason other than Archived${listed.length > 150 ? ' (first 150 shown)' : ''}</span></div>
     <div style="max-height:240px;overflow:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr style="text-align:left;border-bottom:1px solid #E4D8C8"><th>Invoice #</th><th>Company</th><th>Owner</th><th>Status</th><th style="text-align:right">Total</th><th>Why skipped</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>` : ''}
   </div>`;
+}
+
+// v2.11: save the skipped list next to the data so reps can see it in the Rep Portal
+async function saveSkippedToCloud(listed) {
+  if (!cloudEnabled()) return;
+  const rows = listed.slice(0, 600).map(({ why, row }) => [
+    String(row['Invoice #'] == null ? '' : row['Invoice #']),
+    String(row['Customer Company'] || ''), String(row['Owner'] || ''),
+    String(row['Invoice Status'] || ''), String(row['Total'] == null ? '' : row['Total']),
+    String(row['Invoice Date'] instanceof Date ? dstr(row['Invoice Date']) : (row['Invoice Date'] == null ? '' : row['Invoice Date'])), why
+  ]);
+  await db.collection(CLOUD_COLLECTION).doc('skipped').set({
+    updatedAt: new Date().toISOString(), total: listed.length, rows: JSON.stringify(rows)
+  });
 }
 
 function downloadSkipped() {
@@ -2450,6 +2465,7 @@ function processFile(file) {
         document.getElementById('uploadZone').innerHTML = `✅ <strong>${allData.length.toLocaleString()} orders</strong> (${added >= 0 ? '+' + added + ' new/updated' : 'refreshed'}) - syncing to cloud...`;
         await saveToCloud();
         try { await saveArchivedToCloud(archivedData); } catch (e) { console.error('Archived sync failed (non-fatal):', e); }
+        try { await saveSkippedToCloud(window._skipListed || []); } catch (e) { console.error('Skipped-rows sync failed (non-fatal):', e); }
         try { await updateCompletionSnapshot(newData); } catch (e) { console.error('Completion snapshot failed (non-fatal):', e); }
         document.getElementById('uploadZone').innerHTML = `✅ <strong>${allData.length.toLocaleString()} orders</strong> - synced to cloud. Team members will see this data automatically.`;
       } else {
