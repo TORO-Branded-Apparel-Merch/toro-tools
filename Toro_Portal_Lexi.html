@@ -172,6 +172,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div id="pending-payout-bar" style="display:none;"></div>
     <div id="margin-stats-bar" style="display:none;"></div>
     <div class="summary-cards" id="summary-cards"></div>
+    <div id="search-bar" style="display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;">
+      <input id="quote-search" type="search" placeholder="Search quotes: number, name, client, company, notes" autocomplete="off"
+        oninput="onQuoteSearch(this.value)"
+        style="flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:inherit;background:#fff;color:var(--text);">
+      <span id="search-count" style="font-size:12px;color:#6F5E52;"></span>
+    </div>
     <div id="action-bar" style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;">
       <div class="drop-zone" id="drop-zone" style="flex:1;min-width:200px;padding:14px;" onclick="if(event.target.tagName!=='INPUT')document.getElementById('file-input').click()">
         🐂 Drop or click to upload a quote JSON
@@ -212,7 +218,7 @@ const PW_KEY = 'toro_pw_lexi';
 const LOCK_KEY = 'toro_lock_lexi';
 const ATTEMPTS_KEY = 'toro_attempts_lexi';
 const DEFAULT_PW = 'Toro#Qd2fH';
-const PORTAL_VERSION = 'v2.42';
+const PORTAL_VERSION = 'v2.43';
 const FB_PATH = 'quotes/' + REP_LOWER;
 
 function bamAlert(msg, cb) {
@@ -725,6 +731,16 @@ function toggleCard(card) {
   if(opening) openCards.add(card.id); else openCards.delete(card.id);
 }
 
+// v2.43: search the quote lists (totals and cards at the top always use ALL quotes)
+let searchTerm = '';
+function onQuoteSearch(v){ searchTerm = String(v||'').trim().toLowerCase(); render(); }
+function quoteHit(q){
+  if(!searchTerm) return true;
+  const hay = [q.quoteNum,q.quoteName,q.clientName,q.clientCompany,q.commNotes,q.orderNotes,q.workflowStatus,q.commissionReport,q.ihd]
+    .map(x=>String(x==null?'':x).toLowerCase()).join(' ');
+  return searchTerm.split(/\s+/).every(w=>hay.includes(w));
+}
+
 function render() {
   const ready = quotes.filter(q=>q.workflowStatus==='readyForSubmission');
   const active = quotes.filter(q=>!['readyForSubmission','submittedCommission','approvedForPayment','paid'].includes(q.workflowStatus));
@@ -801,32 +817,40 @@ function render() {
   const sac=document.getElementById('section-active');
   const sar=document.getElementById('section-archive');
 
-  if(ready.length){
-    const rSell=ready.reduce((a,q)=>a+quoteTotal(q,'sell'),0);
-    const rNet=ready.reduce((a,q)=>a+quoteTotal(q,'net'),0);
-    const rComm=ready.reduce((a,q)=>a+finalRepComm(q),0);
+  const readyV = ready.filter(quoteHit), activeV = active.filter(quoteHit), archivedV = archived.filter(quoteHit);
+  const hits = readyV.length + activeV.length + archivedV.length;
+  const sc = document.getElementById('search-count');
+  if(sc) sc.textContent = searchTerm ? (hits+' of '+quotes.length+' quote'+(quotes.length!==1?'s':'')+' match') : '';
+
+  if(readyV.length){
+    const rSell=readyV.reduce((a,q)=>a+quoteTotal(q,'sell'),0);
+    const rNet=readyV.reduce((a,q)=>a+quoteTotal(q,'net'),0);
+    const rComm=readyV.reduce((a,q)=>a+finalRepComm(q),0);
     const rMg=rSell>0?((rSell-rNet)/rSell*100):0;
     sr.innerHTML=
       '<div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'+
-        '<span>✅ Ready for Submission <span class="badge">'+ready.length+'</span></span>'+
-        '<button class="btn btn-green btn-sm" onclick="submitAllCommission()">📤 Submit All ('+ready.length+')</button>'+
+        '<span>✅ Ready for Submission <span class="badge">'+readyV.length+'</span></span>'+
+        (searchTerm?'':'<button class="btn btn-green btn-sm" onclick="submitAllCommission()">📤 Submit All ('+ready.length+')</button>')+
       '</div>'+
       '<div style="padding:8px 14px;background:#e6f4ee;border-radius:0;border-bottom:1px solid #c8e6c9;font-size:12px;display:flex;gap:20px;flex-wrap:wrap;margin-bottom:2px">'+
-        '<span>Quotes: <strong>'+ready.length+'</strong></span>'+
+        '<span>Quotes: <strong>'+readyV.length+'</strong></span>'+
         '<span>Total sell: <strong>'+fmt(rSell)+'</strong></span>'+
         '<span>Gross profit: <strong>'+fmt(rSell-rNet)+'</strong></span>'+
         '<span>Avg margin: <strong style="color:'+(rMg<30?'var(--red)':rMg<35?'var(--orange)':'var(--green)')+'">'+rMg.toFixed(1)+'%</strong></span>'+
         '<span>Est. commission: <strong style="color:#7c4d00">'+fmt(rComm)+'</strong></span>'+
       '</div>'+
-      ready.map(q=>quoteCard(q,false)).join('');
+      readyV.map(q=>quoteCard(q,false)).join('');
   } else {
     sr.innerHTML='';
   }
-  sac.innerHTML = '<div class="section-title">📋 Active Quotes <span class="badge">'+active.length+'</span></div>'+
-    (active.length?active.map(q=>quoteCard(q,false)).join(''):'<div style="color:var(--text3);font-size:14px;padding:20px 0;text-align:center;">No quotes here yet! Drop a JSON above to get started.</div>');
-  sar.innerHTML = archived.length?
-    '<div class="archive-toggle" onclick="toggleArchive(this)">▶ Archived / Submitted ('+archived.length+')</div>'+
-    '<div style="display:none;">'+archived.map(q=>quoteCard(q,true)).join('')+'</div>' : '';
+  sac.innerHTML = '<div class="section-title">📋 Active Quotes <span class="badge">'+activeV.length+'</span></div>'+
+    (activeV.length?activeV.map(q=>quoteCard(q,false)).join(''):
+      (searchTerm?'<div style="color:var(--text3);font-size:14px;padding:20px 0;text-align:center;">'+(hits?'No active quotes match "'+esc(searchTerm)+'".':'No quotes match "'+esc(searchTerm)+'".')+'</div>'
+        :'<div style="color:var(--text3);font-size:14px;padding:20px 0;text-align:center;">No quotes here yet! Drop a JSON above to get started.</div>'));
+  // while searching, the archive opens by itself so matches in Submitted/Paid are visible
+  sar.innerHTML = archivedV.length?
+    '<div class="archive-toggle" onclick="toggleArchive(this)">'+(searchTerm?'▼':'▶')+' Archived / Submitted ('+archivedV.length+(searchTerm?' of '+archived.length:'')+')</div>'+
+    '<div style="'+(searchTerm?'':'display:none;')+'">'+archivedV.map(q=>quoteCard(q,true)).join('')+'</div>' : '';
 
   openCards.forEach(id=>{
     const card = document.getElementById(id);
