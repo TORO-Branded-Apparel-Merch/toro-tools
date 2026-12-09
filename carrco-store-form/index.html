@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrco Store Selections · TORO Brandabulls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Figtree:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#7A1231;--brown:#3B291F;--cream:#F1E8DC;--card:#FAF6F0;--line:#DDCFBD;--muted:#6E5A4C;--ok:#2F7D4F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:Figtree,Arial,sans-serif;font-size:16px;line-height:1.45}
+header{background:var(--brown);color:var(--cream);padding:40px 20px 32px}
+.wrap{max-width:980px;margin:0 auto}
+.eyebrow{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:14px;color:#E8C9A8}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:40px;line-height:1.1;margin:8px 0 12px}
+h2{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:28px;margin:40px 0 12px}
+h3{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:22px;line-height:1.2;margin:2px 0 6px}
+header p{max-width:720px;margin:6px 0;color:#EADFD2}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;max-width:640px}
+label.f{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--brown)}
+header input{border-color:#6b5546}
+textarea{min-height:60px;resize:vertical}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px}
+.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prog{flex:1;min-width:160px;height:8px;background:#E6DACB;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--maroon);transition:width .2s}
+.bar span{font-size:14px;color:var(--muted)}
+.bar a{color:var(--maroon);font-weight:600;font-size:14px}
+main{padding:0 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;display:grid;grid-template-columns:200px 1fr;gap:22px}
+.card.skip{opacity:.55}
+.card img{width:200px;height:250px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.tb{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:700;letter-spacing:1px;color:var(--maroon);font-size:15px}
+.cur{font-size:14px;color:var(--muted);margin-bottom:12px}
+.sec{margin-top:14px}
+.sec>.t{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:var(--maroon);margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg label{padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;border-right:1px solid var(--line)}
+.seg label:last-child{border-right:0}
+.seg input{display:none}
+.seg input:checked+span{color:#fff}
+.seg label:has(input:checked){background:var(--brown);color:#fff}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw label{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:14px}
+.sw label:has(input:checked){border-color:var(--brown);box-shadow:0 0 0 1px var(--brown);background:#FFF9F1}
+.sw label.dis{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.sw input{accent-color:var(--brown);width:16px;height:16px;margin:0}
+.dot{width:22px;height:22px;border-radius:50%;border:1px solid #bba996;flex:none;overflow:hidden;display:flex}
+.dot i{flex:1}
+.sw small{display:block;color:#B4501A;font-size:12px;line-height:1.2}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cn{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.hide{display:none}
+.foot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:32px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+.primary{background:var(--maroon);color:#fff}
+.ghost{background:#fff;color:var(--brown);border:1px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.msg{margin-top:12px;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.err{color:#B4501A}
+@media (max-width:700px){.card{grid-template-columns:1fr}.card img{width:100%;height:240px}.row,.who{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">TORO Brandabulls · Carrco store</div>
+  <h1>Choose your colors, decoration and art</h1>
+  <p>For each item, mark whether it goes in the store, check the colors you want to offer, and confirm where the logo goes and what color it should be. Each item has its own place for an art link, so art only applies to that item.</p>
+  <p>Your progress saves in this browser, so you can come back and finish later. Press <b>Submit</b> at the bottom when you're done.</p>
+  <div class="who">
+    <div><label class="f" for="who_name">Your name</label><input type="text" id="who_name" autocomplete="name"></div>
+    <div><label class="f" for="who_email">Your email</label><input type="email" id="who_email" autocomplete="email"></div>
+  </div>
+</div></header>
+<div class="bar"><div class="wrap"><span id="progtxt">0 of 0 items reviewed</span><div class="prog"><i id="progbar"></i></div><a href="#submit">Jump to submit</a></div></div>
+<main><div class="wrap" id="list"></div>
+<div class="wrap"><div class="foot" id="submit">
+  <h2 style="margin-top:0">Anything else?</h2>
+  <label class="f" for="gen_notes">General notes for TORO</label>
+  <textarea id="gen_notes" placeholder="Anything that applies to the whole store, such as a main logo file, brand colors or a launch date."></textarea>
+  <div class="sec"><label class="f" for="gen_art">Main logo or brand art link (optional)</label>
+  <input type="url" id="gen_art" placeholder="https://drive.google.com/…"></div>
+  <div class="btns">
+    <button class="primary" id="btn_submit" type="button">Submit selections</button>
+    <button class="ghost" id="btn_csv" type="button">Download a copy (CSV)</button>
+  </div>
+  <div class="msg" id="msg"></div>
+</div></div></main>
+
+<script>
+/* ===== Settings for TORO: fill these in before sharing ===== */
+const CONFIG = {
+  // Email that receives selections when no form service is set up.
+  toroEmail: "",
+  // Optional: a Formspree (or similar) form URL, e.g. "https://formspree.io/f/abcdwxyz".
+  // When set, Submit sends everything straight to that service, no email app needed.
+  formEndpoint: "",
+  // Optional: set true only if your form service accepts file uploads (Formspree paid plans do).
+  // Adds a file picker under each item; files are sent named by item number, e.g. TB-6418.
+  allowFileUploads: false
+};
+/* =========================================================== */
+
+const ITEMS = [{"tb": "TB-8703", "name": "The North Face Iron Drift Quilted Shirt Jacket", "group": "Men's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "New Taupe Green", "hex": ["#6b6a52"]}, {"name": "Smoked Pearl Gray", "hex": ["#a2a4a3"]}, {"name": "Summit Navy Blue", "hex": ["#1f2a44"]}, {"name": "TNF Black", "hex": ["#111111"]}]}, {"tb": "TB-2530", "name": "Peter Millar Featherweight Melange Performance Polo", "group": "Men's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Navy", "hex": ["#1f2a44"], "note": "low: 1 in S"}, {"name": "White", "hex": ["#FFFFFF"]}]}, {"tb": "TB-3164", "name": "Johnnie-O Lyndonn Stripe Performance Polo", "group": "Men's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Navy", "hex": ["#1f2a44"]}, {"name": "Heather Twilight", "hex": ["#3b4660"]}, {"name": "Eclipse", "hex": ["#2a3550"], "note": "low: 7 in 3XL"}, {"name": "Charcoal", "hex": ["#4a4a4a"]}, {"name": "Carbon Fiber", "hex": ["#3c3f44"], "note": "out: 3XL; low: 8 in S, 4 in L"}, {"name": "Crimson", "hex": ["#9e1b32"]}, {"name": "Maroon", "hex": ["#6b1f2a"]}, {"name": "Kelly Green", "hex": ["#2e8b57"]}], "colorNote": "More colors available on request (20+)."}, {"tb": "TB-5237", "name": "Under Armour Men's Tactical Performance Polo", "group": "Men's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Dark Navy Blue", "hex": ["#1c2333"]}, {"name": "Marine OD Green", "hex": ["#4f5340"]}]}, {"tb": "TB-6418", "name": "Under Armour Men's Recycled Polo", "group": "Men's and women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "White", "hex": ["#FFFFFF"]}, {"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Midnight Navy", "hex": ["#1f2a52"]}, {"name": "Castlerock", "hex": ["#6d6e70"]}, {"name": "Royal", "hex": ["#2f55a4"]}, {"name": "Red", "hex": ["#c8102e"]}, {"name": "Cardinal", "hex": ["#8a1c2b"], "note": "out: XL, 2XL; low: 5 in 3XL"}]}, {"tb": "TB-7352", "name": "Under Armour Women's Recycled Polo", "group": "Men's and women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "White", "hex": ["#FFFFFF"], "note": "low: 14 in XS"}, {"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Midnight Navy", "hex": ["#1f2a52"]}, {"name": "Castlerock", "hex": ["#6d6e70"]}, {"name": "Royal", "hex": ["#2f55a4"]}, {"name": "Red", "hex": ["#c8102e"]}]}, {"tb": "TB-8945", "name": "Brooks Brothers Quilted Vest", "group": "Brooks Brothers", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Night Navy", "hex": ["#1d2540"]}, {"name": "Deep Black", "hex": ["#151515"]}]}, {"tb": "TB-8025", "name": "Brooks Brothers Casual Oxford Cloth Shirt (men's)", "group": "Brooks Brothers", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Newport Blue", "hex": ["#8fb3d9"]}, {"name": "Soft Mint", "hex": ["#bfe3cf"], "note": "not available", "disabled": true}, {"name": "Soft Pink", "hex": ["#f2c4cf"]}, {"name": "White", "hex": ["#FFFFFF"]}, {"name": "Windsor Grey", "hex": ["#9a9a9a"]}]}, {"tb": "TB-6042", "name": "Brooks Brothers Women's Casual Oxford Cloth Shirt", "group": "Brooks Brothers", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Newport Blue", "hex": ["#8fb3d9"]}, {"name": "Soft Mint", "hex": ["#bfe3cf"], "note": "not available", "disabled": true}, {"name": "Soft Pink", "hex": ["#f2c4cf"]}, {"name": "White", "hex": ["#FFFFFF"]}, {"name": "Windsor Grey", "hex": ["#9a9a9a"], "note": "not available", "disabled": true}]}, {"tb": "TB-2403", "name": "MiiR Women's Sashiko Full-Zip Stretch Puffy", "group": "Women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Alabaster White", "hex": ["#FFFFFF"], "note": "out: XS–M"}, {"name": "Dark Fig Purple", "hex": ["#4b2e3f"], "note": "out: XS, S; low: 8 in 4XL"}, {"name": "Indigo Navy Blue", "hex": ["#26304f"]}, {"name": "Pitch Black", "hex": ["#141414"]}]}, {"tb": "TB-7644", "name": "TravisMathew Women's Momentum Shift 1/2-Zip", "group": "Women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Eggnog", "hex": ["#FFFFFF"]}, {"name": "Black", "hex": ["#1a1a1a"], "note": "low: 7 in S"}, {"name": "Copen Blue", "hex": ["#6f93c2"]}]}, {"tb": "TB-6091", "name": "TravisMathew Women's Coto Performance Sleeveless Polo", "group": "Women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Beryl Green Heather", "hex": ["#6d8f7c"]}, {"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Brilliant Blue Heather", "hex": ["#3f6fb3"]}, {"name": "Quiet Shade Grey/Black", "hex": ["#8f9091", "#1a1a1a"]}]}, {"tb": "TB-8713", "name": "TravisMathew Women's Oceanside Solid Polo", "group": "Women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Blue Nights", "hex": ["#222b40"]}, {"name": "Classic Blue", "hex": ["#1f4e9a"]}, {"name": "Quiet Shade Grey", "hex": ["#8f9091"]}, {"name": "White", "hex": ["#FFFFFF"]}]}, {"tb": "TB-7813", "name": "Mercer+Mettle Women's Stretch Jersey Polo", "group": "Women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Anchor Grey", "hex": ["#5a5d60"], "note": "out: 3XL"}, {"name": "Deep Black", "hex": ["#151515"]}, {"name": "Insignia Blue", "hex": ["#2f3c5a"]}, {"name": "Night Navy", "hex": ["#1d2540"], "note": "low: 8 in S"}, {"name": "Parisian Blue", "hex": ["#3e6ea8"], "note": "out: M–3XL"}, {"name": "Sage", "hex": ["#a3b19a"], "note": "out: XL–3XL; low: 7 in XS"}, {"name": "Terracotta", "hex": ["#b5603f"], "note": "low: 6 in 4XL"}, {"name": "White", "hex": ["#FFFFFF"], "note": "out: S, M"}]}, {"tb": "TB-2008", "name": "Port & Co Women's Long Sleeve Value Denim Shirt", "group": "Women's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Ink Blue", "hex": ["#2f3f5c"]}, {"name": "Faded Blue", "hex": ["#8fa6c4"]}]}, {"tb": "TB-2986", "name": "Stanley/Stella Unisex Chaser Vintage Hooded Sweatshirt", "group": "Apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Black Rock", "hex": ["#2b2b2b"], "note": "low: 7 in 3XL"}, {"name": "Blue Grey", "hex": ["#6b7c8c"], "note": "out: 3XL"}, {"name": "Blush", "hex": ["#e8c4bd"], "note": "out of stock", "disabled": true}, {"name": "Misty Grey", "hex": ["#b9b9b4"]}]}, {"tb": "TB-9466", "name": "OGIO Women's Transcend 1/4-Zip", "group": "Apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Blacktop", "hex": ["#222222"]}, {"name": "Opal White", "hex": ["#FFFFFF"]}, {"name": "River Blue Navy", "hex": ["#24314f"], "note": "out: S, M"}, {"name": "Soft Ruby", "hex": ["#a3424f"]}, {"name": "Tarmac Grey", "hex": ["#6e6e6e"]}]}, {"tb": "TB-1409", "name": "Stanley/Stella Unisex Easer Vintage Crewneck Sweatshirt", "group": "Apparel", "cat": "apparel", "design": "Carrco logo", "location": "", "method": "Screen print, 1 color", "ink": "1 color + white base on dark garments", "colors": [{"name": "Black Rock", "hex": ["#2b2b2b"]}, {"name": "Blue Grey", "hex": ["#6b7c8c"]}, {"name": "Blush", "hex": ["#e8c4bd"], "note": "only XL, 2XL"}, {"name": "Misty Grey", "hex": ["#b9b9b4"], "note": "out: XL–3XL"}]}, {"tb": "TB-2078", "name": "Stanley/Stella Unisex Freestyler Vintage Heavyweight Tee", "group": "Apparel", "cat": "apparel", "design": "Carrco logo", "location": "", "method": "Screen print, 1 color", "ink": "1 color + white base on dark garments", "colors": [{"name": "Anthracite", "hex": ["#3d3f42"], "note": "out: M–XL; low: 2 in 3XL"}, {"name": "Black Rock", "hex": ["#2b2b2b"]}, {"name": "Blue Stone", "hex": ["#7a8fa3"]}, {"name": "Latte", "hex": ["#c8a982"]}, {"name": "Misty Grey", "hex": ["#b9b9b4"]}, {"name": "Mocha", "hex": ["#7b5b4a"]}]}, {"tb": "TB-5590", "name": "TravisMathew Oceanside Solid Polo (men's)", "group": "Men's apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Blue Nights", "hex": ["#222b40"]}, {"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Classic Blue", "hex": ["#1f4e9a"]}, {"name": "Quiet Shade Grey", "hex": ["#8f9091"]}, {"name": "Scooter Red", "hex": ["#c8102e"]}, {"name": "White", "hex": ["#FFFFFF"]}]}, {"tb": "TB-5966", "name": "Cotton Heritage Garment Dye Short Sleeve Tee", "group": "Men's apparel", "cat": "apparel", "design": "Carrco logo, 2.5\"", "location": "Left chest", "method": "Embroidery (or 1-color screen print)", "ink": "Tone-on-tone (as shown); print: 1 color + white base", "colors": [], "colorNote": "Available in 22 garment-dye colors: list the ones you want below.", "methodOptions": ["Left chest embroidery", "Screen print (1 color + white base)"]}, {"tb": "TB-8585", "name": "TravisMathew Coto Performance 1/4-Zip", "group": "Apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Brilliant Blue Heather", "hex": ["#3f6fb3"]}, {"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Quiet Shade Grey Heather", "hex": ["#8f9091"]}, {"name": "Beryl Green Heather", "hex": ["#6d8f7c"]}, {"name": "Royal Blue", "hex": ["#2645a8"]}, {"name": "Vintage Indigo/Black", "hex": ["#3b4a6b", "#1a1a1a"]}]}, {"tb": "TB-5780", "name": "Mercer+Mettle Women's Long Sleeve Buttery Soft Blouse", "group": "Apparel", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Celestial Blue", "hex": ["#a9c4e0"]}, {"name": "Dark Raisin", "hex": ["#4a2c34"]}, {"name": "Deep Black", "hex": ["#151515"]}, {"name": "Ivory Chiffon", "hex": ["#FFFFFF"]}]}, {"tb": "TB-9285", "name": "Port Authority Camp Fleece Snap Pullover", "group": "Apparel and home", "cat": "apparel", "design": "Carrco logo", "location": "Left chest", "method": "Embroidery", "ink": "", "colors": [{"name": "Oat/Dress Blue Navy", "hex": ["#e6dcc8", "#1e2a44"]}]}, {"tb": "TB-1740", "name": "Chunky Fur Blanket", "group": "Apparel and home", "cat": "goods", "design": "Carrco logo", "location": "Leather patch", "method": "Laser-etched leather patch", "ink": "n/a (laser)", "colors": [{"name": "Hazelnut", "hex": ["#a37b57"]}]}, {"tb": "TB-4940", "name": "Carrco logo performance cap (Nike)", "group": "Hats", "cat": "hat", "design": "Carrco roller logo", "location": "Front", "method": "Embroidery", "ink": "White", "colors": [{"name": "Navy/White", "hex": ["#1f2a44", "#FFFFFF"]}, {"name": "Anthracite/White", "hex": ["#3d3f42", "#FFFFFF"]}, {"name": "Black/White", "hex": ["#1a1a1a", "#FFFFFF"]}, {"name": "Game Royal/White", "hex": ["#1f4ba5", "#FFFFFF"]}, {"name": "University Red/White", "hex": ["#b5121b", "#FFFFFF"]}, {"name": "White/Black", "hex": ["#FFFFFF", "#1a1a1a"]}]}, {"tb": "TB-2885", "name": "Collegiate dad hat", "group": "Hats", "cat": "hat", "design": "Outlined CARRCO arch", "location": "Front", "method": "Embroidery", "ink": "Per mockup", "colors": [{"name": "Blue Jean", "hex": ["#566175"]}]}, {"tb": "TB-5789", "name": "Tonal script rope cap (Imperial Dyno)", "group": "Hats", "cat": "hat", "design": "Carrco script", "location": "Front", "method": "Embroidery, flat or puff", "ink": "Navy (tonal)", "colors": [{"name": "Navy", "hex": ["#1f2a44"]}], "methodOptions": ["Flat embroidery", "Puff embroidery"]}, {"tb": "TB-8802", "name": "Corduroy grandpa rope hat", "group": "Hats", "cat": "hat", "design": "Carrco script", "location": "Front", "method": "Chain stitch puff embroidery", "ink": "", "colors": [{"name": "Camel", "hex": ["#c19a6b"]}, {"name": "Sage", "hex": ["#a3b19a"]}, {"name": "Stone", "hex": ["#cfc6b4"]}, {"name": "Grey", "hex": ["#8c8c8c"]}, {"name": "Black", "hex": ["#1a1a1a"]}]}, {"tb": "TB-9956", "name": "YETI Rambler 20 oz Tumbler", "group": "Drinkware", "cat": "drinkware", "design": "Carrco logo", "location": "1 location", "method": "Laser engraving", "ink": "n/a (laser)", "colors": [], "colorNote": "Uses Carrco’s YETI inventory: list colors below."}, {"tb": "TB-6840", "name": "Owala FreeSip Insulated Bottle (24, 32, 40 oz)", "group": "Drinkware", "cat": "drinkware", "design": "Carrco logo", "location": "1 location", "method": "Laser engraving", "ink": "n/a (laser)", "colors": [{"name": "Very Very Dark", "hex": ["#1e1f22"]}, {"name": "Shy Marshmallow White", "hex": ["#FFFFFF"]}, {"name": "Coastal Mist", "hex": ["#9fb7c4"]}, {"name": "Green House", "hex": ["#4f7a5a"]}, {"name": "Rose Quartz", "hex": ["#e8b4b8"]}, {"name": "Burgundy", "hex": ["#6d1f2d"], "note": "24 oz only"}, {"name": "Read My Lips", "hex": ["#c8102e"], "note": "24 oz only"}]}, {"tb": "TB-8841", "name": "Origaudio Toasteez 3-in-1 Hand Warmers and Power Bank", "group": "Tech", "cat": "goods", "design": "Carrco logo", "location": "", "method": "Laser engraving", "ink": "n/a (laser)", "colors": [{"name": "Black", "hex": ["#1a1a1a"], "note": "restocking 12/18"}]}, {"tb": "TB-5735", "name": "JBL Go 4 Portable Speaker", "group": "Tech", "cat": "goods", "design": "Carrco logo", "location": "", "method": "Added in house", "ink": "", "colors": [{"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Black/Orange", "hex": ["#1a1a1a", "#f26b1d"]}, {"name": "Blue", "hex": ["#2a62b5"]}, {"name": "Pink", "hex": ["#e889b5"]}, {"name": "Purple", "hex": ["#6b3fa0"]}, {"name": "Red", "hex": ["#c8102e"]}, {"name": "Sand", "hex": ["#d8c7a3"]}, {"name": "Squad camo", "hex": ["#5b5a3a", "#8a7f5a"]}, {"name": "White", "hex": ["#FFFFFF"]}]}, {"tb": "TB-1078", "name": "Juniper Tee Tag", "group": "Accessories", "cat": "goods", "design": "Carrco logo", "location": "", "method": "", "ink": "", "colors": [{"name": "Black", "hex": ["#1a1a1a"]}, {"name": "Brown", "hex": ["#6b4a2f"]}]}, {"tb": "TB-4539", "name": "2-in-1 Can Cooler", "group": "Accessories", "cat": "drinkware", "design": "Carrco logo", "location": "", "method": "", "ink": "", "colors": [{"name": "Black", "hex": ["#1a1a1a"]}]}, {"tb": "TB-6508", "name": "Hangout Portable Hammock", "group": "Accessories", "cat": "goods", "design": "Carrco logo", "location": "", "method": "", "ink": "", "colors": [{"name": "Black/Gray", "hex": ["#1a1a1a", "#8c8c8c"]}]}, {"tb": "TB-1594", "name": "Embarcadero Recycled Pack", "group": "Bags", "cat": "goods", "design": "Carrco logo", "location": "Front", "method": "Full-color imprint", "ink": "Full color", "colors": [{"name": "Blue Gray", "hex": ["#6c7a89"]}]}];
+
+const LOC = {
+  apparel:["Left chest","Right chest","Full front","Upper back","Back neck","Left sleeve","Right sleeve"],
+  hat:["Front","Left side","Right side","Back"],
+  drinkware:["Front","Back","Front and back"],
+  goods:["Front","Back","As shown"]
+};
+const INK = {
+  embroidery:["White","Navy","Black","Grey","Tone-on-tone","Carrco brand colors","Match the mockup"],
+  print:["White","Navy","Black","Carrco brand colors","Match the mockup"],
+  laser:["Laser engraved (no ink color)"],
+  full:["Full color, as the artwork"],
+  other:["White","Navy","Black","Gold","Carrco brand colors","Match the mockup"]
+};
+function inkKind(it){const m=(it.method||"").toLowerCase();if(m.includes("laser"))return"laser";if(m.includes("full-color")||m.includes("full color"))return"full";if(m.includes("print"))return"print";if(m.includes("embroider")||m.includes("chain"))return"embroidery";return"other";}
+const KEY="carrco-store-form-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){saved={}}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function opt(list,cur){let h='<option value="">Choose…</option>';let found=false;for(const o of list){const s=o===cur;found=found||s;h+=`<option${s?" selected":""}>${esc(o)}</option>`}h+=`<option value="__other"${cur&&!found?" selected":""}>Other (type below)</option>`;return h}
+
+function render(){
+  const list=document.getElementById("list");let html="",group="";
+  ITEMS.forEach((it,i)=>{
+    if(it.group!==group){group=it.group;html+=`<h2>${esc(group)}</h2>`}
+    const id=it.tb;
+    const sw=it.colors.map((c,k)=>{const dots=c.hex.map(h=>`<i style="background:${h}"></i>`).join("");
+      return `<label class="${c.disabled?"dis":""}"><input type="checkbox" name="${id}_c" value="${esc(c.name)}"${c.disabled?" disabled":""}><span class="dot">${dots}</span><span>${esc(c.name)}${c.note?`<small>${esc(c.note)}</small>`:""}</span></label>`}).join("");
+    const kind=inkKind(it);
+    const methodHtml=it.methodOptions?`<select name="${id}_method">${opt(it.methodOptions,"")}</select>`:`<input type="text" name="${id}_method" value="${esc(it.method||"")}" placeholder="Not set yet">`;
+    const locList=LOC[it.cat]||LOC.goods;
+    const curLoc=it.location&&locList.includes(it.location)?it.location:"";
+    const curInk=INK[kind].length===1?INK[kind][0]:"";
+    html+=`<section class="card" id="card_${id}" data-tb="${id}">
+      <img src="img/${id}.jpg" alt="${esc(it.name)}" loading="lazy">
+      <div>
+        <div class="tb">${id}</div><h3>${esc(it.name)}</h3>
+        <div class="cur">Current design: ${esc(it.design)}${it.method?` · ${esc(it.method)}`:""}${it.location?` · ${esc(it.location)}`:""}${it.ink&&it.ink!=="n/a (laser)"?` · ${esc(it.ink)}`:""}</div>
+        <div class="sec"><div class="t">Include in the store?</div>
+          <div class="seg">${["Yes","No","Not sure"].map(v=>`<label><input type="radio" name="${id}_inc" value="${v}"><span>${v}</span></label>`).join("")}</div></div>
+        <div class="body">
+        <div class="sec"><div class="t">Colors to offer</div>
+          ${it.colorNote?`<div class="cn">${esc(it.colorNote)}</div>`:""}
+          ${sw?`<div class="sw">${sw}</div>`:""}
+          <input type="text" name="${id}_cother" placeholder="${it.colors.length?"Other colors or notes (optional)":"Colors you want"}" style="margin-top:8px"></div>
+        <div class="sec"><div class="t">Decoration</div>
+          <div class="row">
+            <div><label class="f">Method</label>${methodHtml}</div>
+            <div><label class="f">Location</label><select name="${id}_loc" data-other="${id}_loco">${opt(locList,curLoc)}</select>
+              <input type="text" name="${id}_loco" class="hide" placeholder="Describe the location" style="margin-top:6px"></div>
+            <div><label class="f">${kind==="embroidery"?"Thread color":"Imprint color"}</label><select name="${id}_ink" data-other="${id}_inko">${opt(INK[kind],curInk)}</select>
+              <input type="text" name="${id}_inko" class="hide" placeholder="Describe the color" style="margin-top:6px"></div>
+          </div></div>
+        <div class="sec"><div class="t">Art for this item only</div>
+          <input type="url" name="${id}_art" placeholder="Link to art for ${id} (Google Drive, Dropbox, etc.)">
+          ${CONFIG.allowFileUploads&&CONFIG.formEndpoint?`<input type="file" name="${id}_file" accept=".ai,.eps,.pdf,.svg,.png,.jpg,.jpeg" style="margin-top:8px">`:""}
+          <textarea name="${id}_notes" placeholder="Notes for this item (size, placement details, anything else)" style="margin-top:8px"></textarea></div>
+        </div>
+      </div></section>`;
+  });
+  list.innerHTML=html;
+}
+
+function fieldEls(){return document.querySelectorAll("#list input:not([type=file]), #list select, #list textarea, #who_name, #who_email, #gen_notes, #gen_art")}
+function restore(){
+  for(const el of fieldEls()){const k=el.name||el.id;const v=saved[k];if(v===undefined)continue;
+    if(el.type==="checkbox")el.checked=Array.isArray(v)&&v.includes(el.value);
+    else if(el.type==="radio")el.checked=v===el.value;
+    else el.value=v;}
+  document.querySelectorAll("select[data-other]").forEach(syncOther);
+  document.querySelectorAll(".card").forEach(syncCard);
+}
+function save(){
+  const o={};for(const el of fieldEls()){const k=el.name||el.id;
+    if(el.type==="checkbox"){o[k]=o[k]||[];if(el.checked)o[k].push(el.value)}
+    else if(el.type==="radio"){if(el.checked)o[k]=el.value}
+    else o[k]=el.value}
+  saved=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+function syncOther(sel){const o=document.querySelector(`[name="${sel.dataset.other}"]`);if(o)o.classList.toggle("hide",sel.value!=="__other")}
+function syncCard(card){const inc=card.querySelector(`input[name="${card.dataset.tb}_inc"]:checked`);card.classList.toggle("skip",!!inc&&inc.value==="No");
+  card.querySelector(".body").classList.toggle("hide",!!inc&&inc.value==="No");progress()}
+function progress(){const n=ITEMS.length;const d=ITEMS.filter(it=>document.querySelector(`input[name="${it.tb}_inc"]:checked`)).length;
+  document.getElementById("progtxt").textContent=`${d} of ${n} items reviewed`;document.getElementById("progbar").style.width=(100*d/n)+"%"}
+
+function val(name){const el=document.querySelector(`[name="${name}"]`);return el?el.value.trim():""}
+function pick(name,other){const v=val(name);return v==="__other"?val(other):v}
+function collect(){
+  return ITEMS.map(it=>{const id=it.tb;const inc=document.querySelector(`input[name="${id}_inc"]:checked`);
+    return {"Item":it.name,"TB #":id,"Include":inc?inc.value:"",
+      "Colors":[...document.querySelectorAll(`input[name="${id}_c"]:checked`)].map(e=>e.value).join(", "),
+      "Other colors":val(id+"_cother"),"Method":val(id+"_method").replace("__other",""),
+      "Location":pick(id+"_loc",id+"_loco"),"Imprint/thread color":pick(id+"_ink",id+"_inko"),
+      "Art link":val(id+"_art"),"Notes":val(id+"_notes")}});
+}
+function csv(rows){const head=Object.keys(rows[0]);const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  return [head.map(q).join(","),...rows.map(r=>head.map(h=>q(r[h])).join(","))].join("\r\n")}
+function meta(){return {"Name":val("who_name")||document.getElementById("who_name").value.trim(),"Email":document.getElementById("who_email").value.trim(),"General notes":document.getElementById("gen_notes").value.trim(),"Main art link":document.getElementById("gen_art").value.trim(),"Submitted":new Date().toLocaleString()}}
+function download(){const rows=collect();const m=meta();
+  const extra=[{"Item":"(General)","TB #":"","Include":"","Colors":"","Other colors":"","Method":"","Location":"","Imprint/thread color":"","Art link":m["Main art link"],"Notes":`${m["General notes"]} | From: ${m.Name} ${m.Email} | ${m.Submitted}`}];
+  const blob=new Blob(["﻿"+csv(rows.concat(extra))],{type:"text/csv"});const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="Carrco_store_selections.csv";document.body.appendChild(a);a.click();a.remove()}
+function setMsg(t,ok){const m=document.getElementById("msg");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
+
+async function submit(){
+  const m=meta();if(!m.Name||!m.Email){setMsg("Please add your name and email at the top first.",false);document.getElementById("who_name").focus();return}
+  const rows=collect();const undecided=rows.filter(r=>!r.Include).length;
+  if(undecided&&!confirm(`${undecided} item(s) aren't marked Yes, No or Not sure yet. Submit anyway?`))return;
+  if(CONFIG.formEndpoint){
+    const fd=new FormData();fd.append("_subject",`Carrco store selections from ${m.Name}`);fd.append("email",m.Email);
+    for(const[k,v]of Object.entries(m))fd.append(k,v);
+    rows.forEach(r=>{const tb=r["TB #"];fd.append(`${tb} · ${r.Item}`,
+      `Include: ${r.Include||"-"} | Colors: ${r.Colors||"-"}${r["Other colors"]?" + "+r["Other colors"]:""} | Method: ${r.Method||"-"} | Location: ${r.Location||"-"} | Color: ${r["Imprint/thread color"]||"-"} | Art: ${r["Art link"]||"-"} | Notes: ${r.Notes||"-"}`);
+      const f=document.querySelector(`input[name="${tb}_file"]`);if(f&&f.files[0])fd.append(`art_${tb}`,f.files[0],`${tb}_${f.files[0].name}`)});
+    fd.append("CSV",csv(rows));
+    try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}});
+      if(!r.ok)throw new Error(r.status);setMsg("Thank you! Your selections were sent to TORO Brandabulls.",true)}
+    catch(e){setMsg("That didn't go through. Please download a copy below and email it to TORO.",false)}
+    return}
+  download();
+  const to=CONFIG.toroEmail||"";const yes=rows.filter(r=>r.Include==="Yes").length;
+  const body=`Hi TORO,\n\nMy Carrco store selections are attached (Carrco_store_selections.csv, just downloaded).\n\nItems marked Yes: ${yes} of ${rows.length}\n\n${m.Name}\n${m.Email}`;
+  location.href=`mailto:${to}?subject=${encodeURIComponent("Carrco store selections")}&body=${encodeURIComponent(body)}`;
+  setMsg("Your selections downloaded as a CSV file. Attach it to the email that just opened and send.",true)
+}
+
+render();restore();progress();
+document.addEventListener("input",e=>{if(e.target.matches("select[data-other]"))syncOther(e.target);const c=e.target.closest(".card");if(c)syncCard(c);save()});
+document.addEventListener("change",e=>{if(e.target.matches("select[data-other]"))syncOther(e.target);const c=e.target.closest(".card");if(c)syncCard(c);save()});
+document.getElementById("btn_submit").addEventListener("click",submit);
+document.getElementById("btn_csv").addEventListener("click",download);
+</script>
+</body>
+</html>
