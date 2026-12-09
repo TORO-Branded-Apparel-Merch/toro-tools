@@ -57,6 +57,8 @@ main{padding:0 20px 60px}
 .dec .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:6px}
 button.add{background:none;color:var(--maroon);padding:6px 0;margin-top:8px;font-size:14px}
 button.rm{background:none;color:#B4501A;padding:2px 0;font-size:13px;font-weight:600}
+.banner{background:#FFF2B3;border-bottom:1px solid #E8D27A;padding:10px 20px;font-weight:600}
+.banner button{padding:6px 14px;margin-left:8px}
 .foot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:32px}
 button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
 .primary{background:var(--maroon);color:#fff}
@@ -72,12 +74,13 @@ button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22
   <div class="eyebrow">TORO Brandabulls · Carrco store</div>
   <h1>Choose your colors, decoration and art</h1>
   <p>For each item, mark whether it goes in the store, check the colors you want to offer, and confirm where the logo goes and what color it should be. Each item has its own place for an art link, so art only applies to that item.</p>
-  <p>Your progress saves in this browser, so you can come back and finish later. Press <b>Submit</b> at the bottom when you're done.</p>
+  <p>Decide what you can now and come back for the rest. Press <b>Save progress</b> at the bottom any time, and <b>Submit final selections</b> when everything is decided. You can keep editing after either one.</p>
   <div class="who">
     <div><label class="f" for="who_name">Your name</label><input type="text" id="who_name" autocomplete="name"></div>
     <div><label class="f" for="who_email">Your email</label><input type="email" id="who_email" autocomplete="email"></div>
   </div>
 </div></header>
+<div class="banner hide" id="banner"><div class="wrap"><span id="bannertxt"></span> <button type="button" class="ghost" id="btn_load">Load them</button></div></div>
 <div class="bar"><div class="wrap"><span id="progtxt">0 of 0 items reviewed</span><div class="prog"><i id="progbar"></i></div><a href="#submit">Jump to submit</a></div></div>
 <main><div class="wrap" id="list"></div>
 <div class="wrap"><div class="foot" id="submit">
@@ -87,7 +90,8 @@ button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22
   <div class="sec"><label class="f" for="gen_art">Main logo or brand art link (optional)</label>
   <input type="url" id="gen_art" placeholder="https://drive.google.com/…"></div>
   <div class="btns">
-    <button class="primary" id="btn_submit" type="button">Submit selections</button>
+    <button class="ghost" id="btn_save" type="button">Save progress</button>
+    <button class="primary" id="btn_submit" type="button">Submit final selections</button>
     <button class="ghost" id="btn_csv" type="button">Download a copy (CSV)</button>
   </div>
   <div class="msg" id="msg"></div>
@@ -96,14 +100,17 @@ button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22
 <script>
 /* ===== Settings for TORO: fill these in before sharing ===== */
 const CONFIG = {
+  // Recommended: your Google Sheet web app URL (see README). Every save and submission lands in
+  // that sheet as a new tab, and the form loads the latest saved picks on any computer.
+  sheetEndpoint: "https://script.google.com/macros/s/AKfycbzojkRZfDOcOMj1_kEgkRe7wxLdIKNL7zlwdVklzcYPUe5Fat7imqpPwjieEsX47QQ8-A/exec",
   // Email that receives selections when no form service is set up.
   toroEmail: "",
   // Optional: a Formspree (or similar) form URL, e.g. "https://formspree.io/f/abcdwxyz".
   // When set, Submit sends everything straight to that service, no email app needed.
   formEndpoint: "",
-  // Optional: set true only if your form service accepts file uploads (Formspree paid plans do).
-  // Adds a file picker under each item; files are sent named by item number, e.g. TB-6418.
-  allowFileUploads: false
+  // File uploads under each item. Works with the Google Sheet (files go to a Drive folder),
+  // or with a Formspree paid plan. Files are named by item number, e.g. TB-6418_logo.ai.
+  allowFileUploads: true
 };
 /* =========================================================== */
 
@@ -165,7 +172,7 @@ function render(){
           <button type="button" class="add" data-add="${id}">+ Add another decoration</button></div>
         <div class="sec"><div class="t">Art for this item only</div>
           <input type="url" name="${id}_art" placeholder="Link to art for ${id} (Google Drive, Dropbox, etc.)">
-          ${CONFIG.allowFileUploads&&CONFIG.formEndpoint?`<input type="file" name="${id}_file" accept=".ai,.eps,.pdf,.svg,.png,.jpg,.jpeg" style="margin-top:8px">`:""}
+          ${CONFIG.allowFileUploads&&(CONFIG.sheetEndpoint||CONFIG.formEndpoint)?`<input type="file" name="${id}_file" accept=".ai,.eps,.pdf,.svg,.png,.jpg,.jpeg" multiple style="margin-top:8px"><div class="cn" style="margin-top:4px">Upload art files for this item (AI, EPS, PDF, SVG, PNG or JPG, up to 10 MB each).</div>`:""}
           <textarea name="${id}_notes" placeholder="Notes for this item (size, placement details, anything else)" style="margin-top:8px"></textarea></div>
         </div>
       </div></section>`;
@@ -214,6 +221,7 @@ function save(){
     else if(el.type==="radio"){if(el.checked)o[k]=el.value}
     else o[k]=el.value}
   ITEMS.forEach(it=>{o[it.tb+"_decn"]=extraCount(it.tb)});
+  o._savedAt=saved._savedAt||"";o._dirty=true;
   saved=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
 }
 function syncOther(sel){const o=document.querySelector(`[name="${sel.dataset.other}"]`);if(o)o.classList.toggle("hide",sel.value!=="__other")}
@@ -242,16 +250,58 @@ function download(){const rows=collect();const m=meta();
   a.href=URL.createObjectURL(blob);a.download="Carrco_store_selections.csv";document.body.appendChild(a);a.click();a.remove()}
 function setMsg(t,ok){const m=document.getElementById("msg");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
 
+function applyState(fields,savedAt){
+  const keep={who_name:document.getElementById("who_name").value,who_email:document.getElementById("who_email").value};
+  document.querySelectorAll(".extra").forEach(x=>x.innerHTML="");
+  for(const el of fieldEls()){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else if(el.tagName==="SELECT")el.selectedIndex=0;else el.value=""}
+  saved=Object.assign({},fields,keep,{_savedAt:savedAt||"",_dirty:false});restore();
+  try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+async function fetchLatest(){const r=await fetch(CONFIG.sheetEndpoint,{cache:"no-store"});return r.json()}
+let remote=null;
+async function checkRemote(){
+  if(!CONFIG.sheetEndpoint)return;
+  try{remote=await fetchLatest()}catch(e){return}
+  if(!remote||!remote.fields||!remote.savedAt)return;
+  const local=saved._savedAt||"";
+  if(remote.savedAt===local)return;
+  const by=(remote.meta&&remote.meta.Name)||"someone";const when=new Date(remote.savedAt).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+  if(!saved._dirty){applyState(remote.fields,remote.savedAt);setBanner(`Loaded the latest selections, saved by ${by} on ${when}.`,false);return}
+  setBanner(`Newer selections were saved by ${by} on ${when}. Loading them replaces what's on this screen.`,true)}
+function setBanner(txt,withBtn){const b=document.getElementById("banner");document.getElementById("bannertxt").textContent=txt;
+  document.getElementById("btn_load").classList.toggle("hide",!withBtn);b.classList.remove("hide")}
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)})}
+async function gatherFiles(){const out=[];for(const inp of document.querySelectorAll('input[type=file]')){const tb=inp.name.replace("_file","");
+  for(const f of inp.files){if(f.size>10*1024*1024)throw new Error(`${f.name} is over 10 MB. Please share a link to it instead.`);
+    out.push({tb,name:f.name,type:f.type,data:await readFile(f)})}}return out}
+async function sendToSheet(status){
+  const m=meta();const rows=collect();setMsg(status==="Final"?"Submitting…":"Saving…",true);
+  let files=[];try{files=await gatherFiles()}catch(e){setMsg(e.message,false);return false}
+  const before=remote&&remote.savedAt;
+  const body=JSON.stringify({status,meta:m,rows,fields:Object.fromEntries(Object.entries(saved).filter(([k])=>!k.startsWith("_")&&!["who_name","who_email"].includes(k))),files});
+  try{await fetch(CONFIG.sheetEndpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body})}
+  catch(e){setMsg("That didn't go through. Check your connection and try again, or download a copy.",false);return false}
+  // Confirm it arrived.
+  for(let i=0;i<6;i++){try{remote=await fetchLatest()}catch(e){}
+    if(remote&&remote.savedAt&&remote.savedAt!==before){saved._savedAt=remote.savedAt;saved._dirty=false;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      document.querySelectorAll('input[type=file]').forEach(i=>i.value="");document.getElementById("banner").classList.add("hide");
+      setMsg(status==="Final"?"Thank you! Your final selections were sent to TORO Brandabulls. You can still come back and make changes.":"Progress saved. Anyone on your team can open this page and pick up from here.",true);return true}
+    await new Promise(r=>setTimeout(r,1500))}
+  setMsg("Sent, but we couldn't confirm it arrived. Please press the button again in a minute.",false);return false}
+async function saveProgress(){
+  const m=meta();if(!m.Name||!m.Email){setMsg("Please add your name and email at the top first.",false);document.getElementById("who_name").focus();return}
+  if(!CONFIG.sheetEndpoint){setMsg("Progress saved in this browser. Come back on this computer to keep going.",true);return}
+  await sendToSheet("Partial")}
 async function submit(){
   const m=meta();if(!m.Name||!m.Email){setMsg("Please add your name and email at the top first.",false);document.getElementById("who_name").focus();return}
   const rows=collect();const undecided=rows.filter(r=>!r.Include).length;
   if(undecided&&!confirm(`${undecided} item(s) aren't marked Yes, No or Not sure yet. Submit anyway?`))return;
+  if(CONFIG.sheetEndpoint){await sendToSheet("Final");return}
   if(CONFIG.formEndpoint){
-    const fd=new FormData();fd.append("_subject",`Carrco store selections from ${m.Name}`);fd.append("email",m.Email);
+    const fd=new FormData();fd.append("_subject",`Carrco store selections (final) from ${m.Name}`);fd.append("email",m.Email);
     for(const[k,v]of Object.entries(m))fd.append(k,v);
     rows.forEach(r=>{const tb=r["TB #"];fd.append(`${tb} · ${r.Item}`,
       `Include: ${r.Include||"-"} | Colors: ${r.Colors||"-"}${r["Other colors"]?" + "+r["Other colors"]:""} | Method: ${r.Method||"-"} | Location: ${r.Location||"-"} | Color: ${r["Imprint/thread color"]||"-"}${r["Additional decorations"]?" | More decoration: "+r["Additional decorations"]:""} | Art: ${r["Art link"]||"-"} | Notes: ${r.Notes||"-"}`);
-      const f=document.querySelector(`input[name="${tb}_file"]`);if(f&&f.files[0])fd.append(`art_${tb}`,f.files[0],`${tb}_${f.files[0].name}`)});
+      const f=document.querySelector(`input[name="${tb}_file"]`);if(f)[...f.files].forEach((x,j)=>fd.append(`art_${tb}_${j+1}`,x,`${tb}_${x.name}`))});
     fd.append("CSV",csv(rows));
     try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}});
       if(!r.ok)throw new Error(r.status);setMsg("Thank you! Your selections were sent to TORO Brandabulls.",true)}
@@ -264,12 +314,14 @@ async function submit(){
   setMsg("Your selections downloaded as a CSV file. Attach it to the email that just opened and send.",true)
 }
 
-render();restore();progress();
+render();restore();progress();checkRemote();
 document.addEventListener("input",e=>{if(e.target.matches("select[data-other]"))syncOther(e.target);const c=e.target.closest(".card");if(c)syncCard(c);save()});
 document.addEventListener("change",e=>{if(e.target.matches("select[data-other]"))syncOther(e.target);const c=e.target.closest(".card");if(c)syncCard(c);save()});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){addDec(a.dataset.add);save();return}
   const r=e.target.closest("[data-rm]");if(r)removeDec(r)});
 document.getElementById("btn_submit").addEventListener("click",submit);
+document.getElementById("btn_save").addEventListener("click",saveProgress);
+document.getElementById("btn_load").addEventListener("click",()=>{if(remote&&remote.fields){applyState(remote.fields,remote.savedAt);document.getElementById("banner").classList.add("hide");setMsg("Loaded the latest saved selections.",true)}});
 document.getElementById("btn_csv").addEventListener("click",download);
 </script>
 </body>
