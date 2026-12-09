@@ -53,6 +53,10 @@ main{padding:0 20px 60px}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .cn{font-size:14px;color:var(--muted);margin:2px 0 6px}
 .hide{display:none}
+.extra .dec{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.dec .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:6px}
+button.add{background:none;color:var(--maroon);padding:6px 0;margin-top:8px;font-size:14px}
+button.rm{background:none;color:#B4501A;padding:2px 0;font-size:13px;font-weight:600}
 .foot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:32px}
 button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
 .primary{background:var(--maroon);color:#fff}
@@ -156,7 +160,9 @@ function render(){
               <input type="text" name="${id}_loco" class="hide" placeholder="Describe the location" style="margin-top:6px"></div>
             <div><label class="f">${kind==="embroidery"?"Thread color":"Imprint color"}</label><select name="${id}_ink" data-other="${id}_inko">${opt(INK[kind],curInk)}</select>
               <input type="text" name="${id}_inko" class="hide" placeholder="Describe the color" style="margin-top:6px"></div>
-          </div></div>
+          </div>
+          <div class="extra" id="extra_${id}"></div>
+          <button type="button" class="add" data-add="${id}">+ Add another decoration</button></div>
         <div class="sec"><div class="t">Art for this item only</div>
           <input type="url" name="${id}_art" placeholder="Link to art for ${id} (Google Drive, Dropbox, etc.)">
           ${CONFIG.allowFileUploads&&CONFIG.formEndpoint?`<input type="file" name="${id}_file" accept=".ai,.eps,.pdf,.svg,.png,.jpg,.jpeg" style="margin-top:8px">`:""}
@@ -167,8 +173,34 @@ function render(){
   list.innerHTML=html;
 }
 
+const ALL_METHODS=["Embroidery","Puff embroidery","Screen print","Laser engraving","Full-color print","Leather patch","Woven patch","Heat transfer"];
+const ALL_COLORS=["White","Navy","Black","Grey","Tone-on-tone","Carrco brand colors","Full color, as the artwork","Laser engraved (no ink color)","Match the mockup"];
+function extraCount(id){return document.querySelectorAll(`#extra_${id} .dec`).length}
+function addDec(id){
+  const it=ITEMS.find(x=>x.tb===id);const n=extraCount(id)+2;const p=`${id}_x${n}`;
+  const locList=LOC[it.cat]||LOC.goods;
+  const div=document.createElement("div");div.className="dec";div.dataset.n=n;
+  div.innerHTML=`<div class="hd"><span>Decoration ${n}</span><button type="button" class="rm" data-rm="${id}">Remove</button></div>
+   <div class="row">
+    <div><label class="f">Method</label><select name="${p}_m" data-other="${p}_mo">${opt(ALL_METHODS,"")}</select>
+      <input type="text" name="${p}_mo" class="hide" placeholder="Describe the method" style="margin-top:6px"></div>
+    <div><label class="f">Location</label><select name="${p}_l" data-other="${p}_lo">${opt(locList,"")}</select>
+      <input type="text" name="${p}_lo" class="hide" placeholder="Describe the location" style="margin-top:6px"></div>
+    <div><label class="f">Thread / imprint color</label><select name="${p}_k" data-other="${p}_ko">${opt(ALL_COLORS,"")}</select>
+      <input type="text" name="${p}_ko" class="hide" placeholder="Describe the color" style="margin-top:6px"></div>
+   </div>`;
+  document.getElementById("extra_"+id).appendChild(div);
+}
+function removeDec(btn){const d=btn.closest(".dec");const id=btn.dataset.rm;d.remove();
+  document.querySelectorAll(`#extra_${id} .dec`).forEach((x,i)=>{const old=`${id}_x${x.dataset.n}`;const n=i+2;const nu=`${id}_x${n}`;x.dataset.n=n;
+    x.querySelector(".hd span").textContent="Decoration "+n;
+    x.querySelectorAll("[name]").forEach(e=>{e.name=e.name.replace(old,nu)});
+    x.querySelectorAll("[data-other]").forEach(e=>{e.dataset.other=e.dataset.other.replace(old,nu)})});save()}
+function extras(id){return [...document.querySelectorAll(`#extra_${id} .dec`)].map(d=>{const p=`${id}_x${d.dataset.n}`;
+  return {m:pick(p+"_m",p+"_mo"),l:pick(p+"_l",p+"_lo"),k:pick(p+"_k",p+"_ko")}}).filter(x=>x.m||x.l||x.k)}
 function fieldEls(){return document.querySelectorAll("#list input:not([type=file]), #list select, #list textarea, #who_name, #who_email, #gen_notes, #gen_art")}
 function restore(){
+  ITEMS.forEach(it=>{const n=+(saved[it.tb+"_decn"]||0);for(let i=0;i<n;i++)addDec(it.tb)});
   for(const el of fieldEls()){const k=el.name||el.id;const v=saved[k];if(v===undefined)continue;
     if(el.type==="checkbox")el.checked=Array.isArray(v)&&v.includes(el.value);
     else if(el.type==="radio")el.checked=v===el.value;
@@ -181,6 +213,7 @@ function save(){
     if(el.type==="checkbox"){o[k]=o[k]||[];if(el.checked)o[k].push(el.value)}
     else if(el.type==="radio"){if(el.checked)o[k]=el.value}
     else o[k]=el.value}
+  ITEMS.forEach(it=>{o[it.tb+"_decn"]=extraCount(it.tb)});
   saved=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
 }
 function syncOther(sel){const o=document.querySelector(`[name="${sel.dataset.other}"]`);if(o)o.classList.toggle("hide",sel.value!=="__other")}
@@ -197,13 +230,14 @@ function collect(){
       "Colors":[...document.querySelectorAll(`input[name="${id}_c"]:checked`)].map(e=>e.value).join(", "),
       "Other colors":val(id+"_cother"),"Method":val(id+"_method").replace("__other",""),
       "Location":pick(id+"_loc",id+"_loco"),"Imprint/thread color":pick(id+"_ink",id+"_inko"),
+      "Additional decorations":extras(id).map((x,i)=>`${i+2}) ${x.m||"-"} / ${x.l||"-"} / ${x.k||"-"}`).join("; "),
       "Art link":val(id+"_art"),"Notes":val(id+"_notes")}});
 }
 function csv(rows){const head=Object.keys(rows[0]);const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   return [head.map(q).join(","),...rows.map(r=>head.map(h=>q(r[h])).join(","))].join("\r\n")}
 function meta(){return {"Name":val("who_name")||document.getElementById("who_name").value.trim(),"Email":document.getElementById("who_email").value.trim(),"General notes":document.getElementById("gen_notes").value.trim(),"Main art link":document.getElementById("gen_art").value.trim(),"Submitted":new Date().toLocaleString()}}
 function download(){const rows=collect();const m=meta();
-  const extra=[{"Item":"(General)","TB #":"","Include":"","Colors":"","Other colors":"","Method":"","Location":"","Imprint/thread color":"","Art link":m["Main art link"],"Notes":`${m["General notes"]} | From: ${m.Name} ${m.Email} | ${m.Submitted}`}];
+  const extra=[{"Item":"(General)","TB #":"","Include":"","Colors":"","Other colors":"","Method":"","Location":"","Imprint/thread color":"","Additional decorations":"","Art link":m["Main art link"],"Notes":`${m["General notes"]} | From: ${m.Name} ${m.Email} | ${m.Submitted}`}];
   const blob=new Blob(["﻿"+csv(rows.concat(extra))],{type:"text/csv"});const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="Carrco_store_selections.csv";document.body.appendChild(a);a.click();a.remove()}
 function setMsg(t,ok){const m=document.getElementById("msg");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
@@ -216,7 +250,7 @@ async function submit(){
     const fd=new FormData();fd.append("_subject",`Carrco store selections from ${m.Name}`);fd.append("email",m.Email);
     for(const[k,v]of Object.entries(m))fd.append(k,v);
     rows.forEach(r=>{const tb=r["TB #"];fd.append(`${tb} · ${r.Item}`,
-      `Include: ${r.Include||"-"} | Colors: ${r.Colors||"-"}${r["Other colors"]?" + "+r["Other colors"]:""} | Method: ${r.Method||"-"} | Location: ${r.Location||"-"} | Color: ${r["Imprint/thread color"]||"-"} | Art: ${r["Art link"]||"-"} | Notes: ${r.Notes||"-"}`);
+      `Include: ${r.Include||"-"} | Colors: ${r.Colors||"-"}${r["Other colors"]?" + "+r["Other colors"]:""} | Method: ${r.Method||"-"} | Location: ${r.Location||"-"} | Color: ${r["Imprint/thread color"]||"-"}${r["Additional decorations"]?" | More decoration: "+r["Additional decorations"]:""} | Art: ${r["Art link"]||"-"} | Notes: ${r.Notes||"-"}`);
       const f=document.querySelector(`input[name="${tb}_file"]`);if(f&&f.files[0])fd.append(`art_${tb}`,f.files[0],`${tb}_${f.files[0].name}`)});
     fd.append("CSV",csv(rows));
     try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}});
@@ -233,6 +267,8 @@ async function submit(){
 render();restore();progress();
 document.addEventListener("input",e=>{if(e.target.matches("select[data-other]"))syncOther(e.target);const c=e.target.closest(".card");if(c)syncCard(c);save()});
 document.addEventListener("change",e=>{if(e.target.matches("select[data-other]"))syncOther(e.target);const c=e.target.closest(".card");if(c)syncCard(c);save()});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){addDec(a.dataset.add);save();return}
+  const r=e.target.closest("[data-rm]");if(r)removeDec(r)});
 document.getElementById("btn_submit").addEventListener("click",submit);
 document.getElementById("btn_csv").addEventListener("click",download);
 </script>
