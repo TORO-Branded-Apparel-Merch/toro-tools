@@ -121,6 +121,13 @@ h3{font-weight:700;letter-spacing:-.005em}
 .tabs button,.find .v,label.f{font-family:var(--label)}
 label.f{text-transform:uppercase;letter-spacing:.07em;font-size:12px}
 .tabs button{text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.star-btn{border:0;background:none;padding:0;font-size:24px;line-height:1;color:var(--muted);flex:none;margin-top:-1px}
+.star-btn.on{color:var(--red-ink)}
+.showcase-box{border-top:1px solid var(--line);padding-top:16px}
+.imp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.imp-wrap table{border-collapse:collapse;font-size:13px;width:100%}
+.imp-wrap th,.imp-wrap td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.imp-wrap th{color:var(--muted);font-weight:600}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .savebar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -201,7 +208,7 @@ label.f{text-transform:uppercase;letter-spacing:.07em;font-size:12px}
 <input type="file" id="fileIn" accept="image/*" capture="environment" class="visually-hidden" aria-label="Take a photo">
 <script>
 /* PPAI Roundup: TORO's PPAI Expo 2027 show app (fork of Brandabulls Live!) */
-const APP_VERSION = '2026.11.30-a';
+const APP_VERSION = '2026.11.30-f';
 const LOGO = 'data:image/png;base64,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';
 
 /* Firebase project: ppai-roundup (separate from toro-showcase). Set to null for demo mode. */
@@ -215,12 +222,15 @@ const FIREBASE_CONFIG = {
 };
 
 const REPS = ['Shannon', 'Stephen', 'Julia', 'Lexi', 'Amy', 'Debbie'];
-const TEAM = ['Lexi', 'Stephen', 'Shannon'];
+const TEAM = ['Lexi', 'Stephen', 'Shannon', 'Julia', 'Debbie'];
 const STARTER_TRENDS = ['Earth tones and muted color', 'Recycled and eco materials', 'Texture: corduroy, waffle, sherpa', 'Patches and embroidery over print', 'Outdoor and adventure gear', 'Wellness and self-care', 'Tech that charges', 'Elevated drinkware', 'Vintage and heritage look', 'Curated kits and bundles'];
 const CATEGORIES = ['Apparel', 'Headwear', 'Drinkware', 'Bags', 'Tech', 'Outdoor', 'Wellness', 'Office and desk', 'Home and kitchen', 'Awards', 'Kits and bundles', 'Event giveaways'];
 const BUDGETS = ['Under $5', '$5 to $15', '$15 to $30', '$30 to $60', '$60 and up', 'Not sure yet'];
 const QTYS = ['Under 50', '50 to 150', '150 to 500', '500 to 1,000', '1,000 and up', 'Not sure yet'];
 const VIBES = ['Eco-friendly', 'USA-made', 'Premium', 'Fun and playful', 'Classic', 'Outdoorsy', 'Techy'];
+const DEFAULT_SHOWCASES = [{ id: 'jan', name: 'January showcase', date: '' }, { id: 'feb', name: 'February showcase', date: '' }];
+const HEADS = ['Just me', '2 people', '3 to 5', '6 or more'];
+const HEAD_N = { 'Just me': 1, '2 people': 2, '3 to 5': 4, '6 or more': 6 };
 const FB = 'https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
 const LIBS = { xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', zip: 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js' };
 
@@ -230,14 +240,16 @@ const LS = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 let QS; try { QS = new URLSearchParams(location.search); } catch (e) { QS = new URLSearchParams(''); }
-const ASK_REP = QS.get('ask');
+const IS_ASK = QS.has('ask');
+const ASK_REP = QS.get('ask') || '';
+const ASK_CLIENT = QS.get('c') || '';
 
 const S = {
-  needs: [], finds: [], trends: STARTER_TRENDS.slice(),
-  live: false, ready: false,
+  needs: [], finds: [], clients: [], trends: STARTER_TRENDS.slice(), showcases: DEFAULT_SHOWCASES.map(x => Object.assign({}, x)), askClient: null,
+  live: false, localMode: false, askError: false, ready: false, online: navigator.onLine !== false, offlineOK: false, pendingIds: new Set(), hadPending: false,
   user: LS.get('ppai_user', null), unlocked: !!LS.get('ppai_unlocked', false),
   tab: 'snap', form: null, ask: null, askDone: false, askPreview: false,
-  needRep: 'all', findFilter: 'all', openTrend: null, openNeed: null, colorDay: '', openColor: null,
+  clientRep: 'all', clientStatus: 'all', clientQ: '', imp: { open: false, text: '' }, findFilter: 'all', openTrend: null, openNeed: null, colorDay: '', openColor: null,
   sheet: null, gate: { name: '', other: '' }, confirm: null, saving: false, pending: false
 };
 
@@ -249,11 +261,111 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
 const slug = s => String(s || '').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, ' ').slice(0, 40) || 'item';
 const fmtTime = ts => { try { return new Date(ts).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
 const fmtDate = d => { if (!d) return ''; try { return new Date(d + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return d; } };
-const needById = id => S.needs.find(n => n.id === id);
-const findsForNeed = id => S.finds.filter(f => (f.clients || []).includes(id));
+const lower = s => String(s || '').trim().toLowerCase();
+const norm = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(inc|llc|co|corp|company|the|ltd)\b/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* ---------- client list: one row per client, matched to the wish list they sent ---------- */
+let ROWS = null;
+const wishLists = () => S.needs.filter(n => n.source !== 'team');
+function allClients() {
+  /* clients added on the floor in 11.30-b were saved as needs with source 'team'; treat them as clients */
+  const legacy = S.needs.filter(n => n.source === 'team' && !S.clients.some(c => c.id === n.id || norm(c.company) === norm(n.company)))
+    .map(n => ({ id: n.id, company: n.company, contact: '', email: '', rep: n.rep, priority: !!n.priority, addedBy: n.addedBy, created: n.created, legacy: true }));
+  return S.clients.concat(legacy);
+}
+function clientRows() {
+  const used = new Set(), out = [];
+  const needs = wishLists().sort((a, b) => (b.created || 0) - (a.created || 0));
+  allClients().forEach(c => {
+    const mine = needs.filter(n => !used.has(n.id) && (n.clientId === c.id || (!n.clientId && ((c.email && lower(n.email) === lower(c.email)) || (norm(c.company) && norm(n.company) === norm(c.company))))));
+    mine.forEach(n => used.add(n.id));
+    const n = mine[0] || null;
+    const alias = S.needs.filter(t => t.source === 'team' && t.id !== c.id && norm(t.company) === norm(c.company)).map(t => t.id);
+    out.push({ key: c.id, client: c, need: n, extra: mine.slice(1), alias, company: c.company || (n && n.company) || '', contact: c.contact || (n && n.contact) || '', email: c.email || (n && n.email) || '', rep: c.rep || (n && n.rep) || '', priority: !!c.priority });
+  });
+  needs.filter(n => !used.has(n.id)).forEach(n => out.push({ key: n.id, client: null, need: n, extra: [], alias: [], company: n.company, contact: n.contact, email: n.email, rep: n.rep, priority: false }));
+  return out;
+}
+const rows = () => ROWS || (ROWS = clientRows());
+const tagIds = r => [r.client && r.client.id, r.need && r.need.id, ...(r.extra || []).map(n => n.id), ...(r.alias || [])].filter(Boolean);
+const findsForRow = r => { const ids = tagIds(r); return S.finds.filter(f => (f.clients || []).some(id => ids.includes(id))); };
+const rowByTag = id => rows().find(r => tagIds(r).includes(id));
+const rowByKey = k => rows().find(r => r.key === k);
+const statusText = r => r.need ? (r.client ? 'Sent their list' : 'Sent list, not on client list') : (r.priority ? 'Priority, waiting' : 'Waiting');
+const showcaseLabel = x => x.name + (x.date ? ` (${x.date})` : '');
+function showcaseText(n) {
+  const ids = n.showcase || []; if (!ids.length) return '';
+  if (ids.includes('none')) return "Can't make it";
+  return ids.map(id => { const x = S.showcases.find(y => y.id === id); return x ? showcaseLabel(x) : id; }).join(' and ') + (n.headcount ? `, ${n.headcount}` : '');
+}
+const repRows = rep => rows().filter(r => r.rep === rep && (r.need || r.priority || findsForRow(r).length));
+function askBase() { try { return location.origin + location.pathname; } catch (e) { return ''; } }
+const clientLink = c => `${askBase()}?ask=${encodeURIComponent(c.rep || '')}&c=${encodeURIComponent(c.id)}`;
+
+/* ---------- client list import (paste from Excel or Antera, or a spreadsheet) ---------- */
+const HDR = { company: /^(company|company name|business|organization|organisation|account|account name|client|client name|customer)$/, contact: /^(contact|contact name|name|full name|first name|person|buyer)$/, email: /^(e-?mail|email address|contact email)$/, rep: /^(rep|branding specialist|specialist|sales ?rep|salesperson|owner|account manager|account owner|assigned to)$/, priority: /^(priority|important|vip|star|key|key account)$/ };
+function splitLine(line, d) {
+  if (d === '\t') return line.split('\t');
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) { const ch = line[i]; if (q) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"') q = true; else if (ch === ',') { out.push(cur); cur = ''; } else cur += ch; }
+  out.push(cur); return out;
+}
+const matchRep = v => { v = lower(v); if (!v) return ''; return REPS.find(r => v === r.toLowerCase() || v.split(/[\s,]+/).includes(r.toLowerCase())) || ''; };
+const existingClient = o => S.clients.find(c => (o.email && lower(c.email) === lower(o.email)) || (o.company && norm(c.company) === norm(o.company)));
+function parseClients(text) {
+  const lines = String(text || '').split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return { rows: [], upd: 0, noRep: 0 };
+  const d = lines[0].includes('\t') ? '\t' : ',';
+  let cells = lines.map(l => splitLine(l, d).map(x => x.trim()));
+  let map = ['company', 'contact', 'email', 'rep', 'priority'];
+  const head = cells[0].map(h => Object.keys(HDR).find(k => HDR[k].test(lower(h))) || null);
+  if (head.some(Boolean) && !cells[0].some(x => x.includes('@'))) { map = head; cells = cells.slice(1); }
+  const seen = new Set();
+  const list = cells.map(cs => { const o = {}; map.forEach((k, i) => { if (k && cs[i] && !o[k]) o[k] = cs[i]; }); return o; })
+    .map(o => ({ company: o.company || '', contact: o.contact || '', email: o.email || '', rep: matchRep(o.rep), priority: /^(y|yes|x|1|true|priority|vip|high|\*|★)$/i.test(o.priority || '') }))
+    .filter(o => o.company || o.email)
+    .filter(o => { const k = lower(o.email) || norm(o.company); if (seen.has(k)) return false; seen.add(k); return true; });
+  return { rows: list, upd: list.filter(existingClient).length, noRep: list.filter(o => !o.rep).length };
+}
+async function importClients() {
+  const p = parseClients(S.imp.text);
+  if (!p.rows.length) return toast('Paste or upload your client list first.');
+  S.saving = true; render();
+  try {
+    const now = Date.now();
+    const jobs = p.rows.map((o, i) => { const ex = existingClient(o); return ex ? Object.assign({}, ex, { company: o.company || ex.company, contact: o.contact || ex.contact, email: o.email || ex.email, rep: o.rep || ex.rep, priority: !!(ex.priority || o.priority) }) : { id: uid() + i, company: o.company || o.email, contact: o.contact, email: o.email, rep: o.rep, priority: o.priority, created: now + i }; });
+    for (let i = 0; i < jobs.length; i += 25) await Promise.all(jobs.slice(i, i + 25).map(o => store.save('clients', o, true)));
+    store.persist();
+    toast(`${plural(jobs.length, 'client')} added to the list.`);
+    S.imp = { open: false, text: '' };
+  } catch (e) { toast('Import stopped: ' + e.message); }
+  S.saving = false; render();
+}
+async function readImportFile(file) {
+  try {
+    await loadScript(LIBS.xlsx);
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const arr = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    S.imp.text = arr.map(rw => rw.map(v => String(v).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
+    render(); toast('Spreadsheet loaded. Check the preview, then add them.');
+  } catch (e) { toast('Could not read that file: ' + e.message); }
+}
 let toastTimer;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); }
-function loadScript(src) { return new Promise((res, rej) => { if ([...document.scripts].some(s => s.src === src)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
+function loadScript(src) { return new Promise((res, rej) => { if ([...document.scripts].some(s => s.src === src && s.dataset.ok)) return res(); [...document.scripts].filter(s => s.src === src).forEach(s => s.remove()); const s = document.createElement('script'); s.src = src; s.onload = () => { s.dataset.ok = '1'; res(); }; s.onerror = () => { s.remove(); rej(new Error('Could not load ' + src)); }; document.head.appendChild(s); }); }
+const LIVE_APP = !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey);
+
+/* ---------- outbox: what's saved on this phone while the app can't reach the internet at all ---------- */
+const outbox = {
+  db: null,
+  open() { return this.db || (this.db = new Promise((res, rej) => { const q = indexedDB.open('ppai_outbox', 1); q.onupgradeneeded = () => q.result.createObjectStore('ops', { keyPath: 'k' }); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })); },
+  async run(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('ops', mode); const req = fn(t.objectStore('ops')); t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error); }); },
+  put(op) { return this.run('readwrite', st => st.put(op)); },
+  del(k) { return this.run('readwrite', st => st.delete(k)); },
+  all() { return this.run('readonly', st => st.getAll()).then(x => x || []); }
+};
+let cacheTimer;
+function saveCache() { clearTimeout(cacheTimer); cacheTimer = setTimeout(() => LS.set('ppai_cache', { needs: S.needs, clients: S.clients, trends: S.trends, showcases: S.showcases, at: Date.now() }), 800); }
 function newCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c; do { c = 'PPAI27-' + Array.from({ length: 4 }, () => A[Math.floor(Math.random() * A.length)]).join(''); } while (S.finds.some(f => f.code === c)); return c; }
 function allTrends() { const set = new Map(); S.trends.forEach(t => set.set(t.toLowerCase(), t)); S.finds.forEach(f => (f.trends || []).forEach(t => { if (!set.has(t.toLowerCase())) set.set(t.toLowerCase(), t); })); return [...set.values()]; }
 function vendorsKnown() { return [...new Set(S.finds.map(f => f.vendor).filter(Boolean))].sort(); }
@@ -262,50 +374,126 @@ function vendorsKnown() { return [...new Set(S.finds.map(f => f.vendor).filter(B
 const store = {
   fs: null, warned: false,
   async init() {
-    if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
-      try {
-        await loadScript(FB + 'firebase-app-compat.js');
-        await loadScript(FB + 'firebase-firestore-compat.js');
-        firebase.initializeApp(FIREBASE_CONFIG);
-        this.fs = firebase.firestore();
-        S.live = true;
-        if (!ASK_REP) this.listen();
-        S.ready = true; return;
-      } catch (e) { console.warn(e); toast('Could not reach the database. Running in demo mode.'); }
+    if (LIVE_APP) {
+      LS.del('ppai_demo'); /* the live app never shows sample data */
+      if (!(await this.connect())) {
+        if (IS_ASK) S.askError = true; else await this.loadLocalMode();
+        this.retry();
+      }
+      S.ready = true; return;
     }
     this.loadLocal(); S.ready = true;
   },
+  async connect() {
+    try {
+      await loadScript(FB + 'firebase-app-compat.js');
+      await loadScript(FB + 'firebase-firestore-compat.js');
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      if (!this.fs) {
+        this.fs = firebase.firestore();
+        if (!IS_ASK) { try { await this.fs.enablePersistence({ synchronizeTabs: true }); S.offlineOK = true; } catch (e) { S.offlineOK = false; console.warn('Offline saving is off on this device:', e && e.code); } }
+      }
+      S.live = true; S.localMode = false; S.askError = false;
+      if (IS_ASK) await this.loadAsk(); else this.listen();
+      return true;
+    } catch (e) { console.warn(e); return false; }
+  },
+  /* No internet at all: show the last client list this phone saw, and keep new work in the outbox. */
+  async loadLocalMode() {
+    S.localMode = true;
+    const c = LS.get('ppai_cache', null);
+    if (c) { S.needs = c.needs || []; S.clients = c.clients || []; S.trends = c.trends || S.trends; S.showcases = c.showcases || S.showcases; }
+    S.finds = [];
+    let ops = []; try { ops = await outbox.all(); } catch (e) {}
+    ops.sort((a, b) => a.ts - b.ts).forEach(o => {
+      if (o.col === 'config') { if (o.id === 'trends') S.trends = o.data.list; if (o.id === 'showcases') S.showcases = o.data.list; return; }
+      const arr = S[o.col]; if (!arr) return; const i = arr.findIndex(x => x.id === o.id);
+      if (o.kind === 'delete') { if (i >= 0) arr.splice(i, 1); } else if (i >= 0) arr[i] = o.data; else arr.unshift(o.data);
+    });
+    S.pendingIds = new Set(ops.map(o => o.id));
+  },
+  retry() {
+    const tryNow = async () => {
+      if (S.live || this.trying) return; this.trying = true;
+      const ok = await this.connect(); this.trying = false;
+      if (!ok) return;
+      clearInterval(this.retryTimer);
+      const sent = await this.flush();
+      render();
+      toast(sent ? `Connected. Uploading ${plural(sent, 'item')} saved on this phone.` : 'Connected.');
+    };
+    window.addEventListener('online', tryNow);
+    this.retryTimer = setInterval(tryNow, 30000);
+  },
+  async flush() {
+    let ops = []; try { ops = await outbox.all(); } catch (e) { return 0; }
+    ops.sort((a, b) => a.ts - b.ts).forEach(o => {
+      const ref = this.fs.collection(o.col).doc(o.id);
+      const data = Object.assign({}, o.data); delete data.id;
+      (o.kind === 'delete' ? ref.delete() : ref.set(data)).then(() => outbox.del(o.k)).catch(e => toast('Upload problem: ' + e.message));
+    });
+    return ops.length;
+  },
+  async keep(op) {
+    try { await outbox.put(Object.assign({ k: op.col + '/' + op.id, ts: Date.now() }, op)); }
+    catch (e) { throw new Error('this phone could not save it (storage is full or blocked)'); }
+    S.pendingIds.add(op.id);
+  },
   listen() {
-    ['needs', 'finds'].forEach(c => this.fs.collection(c).onSnapshot(snap => {
+    const pend = {};
+    ['needs', 'finds', 'clients'].forEach(c => this.fs.collection(c).onSnapshot({ includeMetadataChanges: true }, snap => {
       S[c] = snap.docs.map(d => Object.assign({}, d.data(), { id: d.id })).sort((a, b) => (b.created || 0) - (a.created || 0));
-      render(); if (c === 'finds') backfillColors();
+      pend[c] = snap.docs.filter(d => d.metadata.hasPendingWrites).map(d => d.id);
+      S.pendingIds = new Set([].concat(...Object.values(pend)));
+      if (S.pendingIds.size) S.hadPending = true;
+      else if (S.hadPending) { S.hadPending = false; toast('Everything is uploaded.'); }
+      ROWS = null; if (c !== 'finds') saveCache(); render(); if (c === 'finds') backfillColors();
     }, err => toast('Sync problem: ' + err.message)));
-    this.fs.collection('config').doc('trends').onSnapshot(d => { if (d.exists && Array.isArray(d.data().list)) { S.trends = d.data().list; render(); } });
+    this.fs.collection('config').doc('trends').onSnapshot(d => { if (d.exists && Array.isArray(d.data().list)) { S.trends = d.data().list; saveCache(); render(); } });
+    this.fs.collection('config').doc('showcases').onSnapshot(d => { if (d.exists && Array.isArray(d.data().list)) { S.showcases = d.data().list; saveCache(); render(); } });
+  },
+  async loadAsk() {
+    try { const d = await this.fs.collection('config').doc('showcases').get(); if (d.exists && Array.isArray(d.data().list)) S.showcases = d.data().list; } catch (e) {}
+    if (ASK_CLIENT) { try { const d = await this.fs.collection('clients').doc(ASK_CLIENT).get(); if (d.exists) S.askClient = Object.assign({}, d.data(), { id: d.id }); } catch (e) {} }
   },
   loadLocal() {
     const d = LS.get('ppai_demo', null);
-    if (d && d.v === 1) { S.needs = d.needs || []; S.finds = d.finds || []; S.trends = d.trends || S.trends; }
+    if (d && d.v === 2) { S.needs = d.needs || []; S.finds = d.finds || []; S.clients = d.clients || []; S.trends = d.trends || S.trends; S.showcases = d.showcases || S.showcases; }
     else seedDemo();
   },
   persist() {
-    if (S.live) return;
-    const ok = LS.set('ppai_demo', { v: 1, needs: S.needs, finds: S.finds, trends: S.trends });
+    if (LIVE_APP) return;
+    const ok = LS.set('ppai_demo', { v: 2, needs: S.needs, finds: S.finds, clients: S.clients, trends: S.trends, showcases: S.showcases });
     if (!ok && !this.warned) { this.warned = true; toast('Demo storage on this device is full. New items stay until you reload.'); }
   },
-  async save(col, obj) {
-    obj.updated = Date.now();
-    if (S.live) { const data = Object.assign({}, obj); delete data.id; await this.fs.collection(col).doc(obj.id).set(data); return; }
+  /* With no service, Firestore keeps the change on this phone and uploads it later, but its promise waits for the server.
+     So don't wait on it when offline, and don't wait more than a few seconds on spotty signal. */
+  async settle(pr) {
+    pr.catch(e => toast('Upload problem: ' + e.message));
+    if (!navigator.onLine) return;
+    await Promise.race([pr, new Promise(res => setTimeout(res, 4000))]);
+  },
+  async save(col, obj, quiet) {
+    obj.updated = Date.now(); ROWS = null;
+    if (S.live) { const data = Object.assign({}, obj); delete data.id; return this.settle(this.fs.collection(col).doc(obj.id).set(data)); }
+    if (S.localMode) { await this.keep({ col, id: obj.id, kind: 'set', data: obj }); const arr = S[col], i = arr.findIndex(x => x.id === obj.id); if (i >= 0) arr[i] = obj; else arr.unshift(obj); return; }
     const arr = S[col]; const i = arr.findIndex(x => x.id === obj.id);
     if (i >= 0) arr[i] = obj; else arr.unshift(obj);
-    this.persist();
+    if (!quiet) this.persist();
   },
   async remove(col, id) {
-    if (S.live) { await this.fs.collection(col).doc(id).delete(); return; }
+    ROWS = null;
+    if (S.live) return this.settle(this.fs.collection(col).doc(id).delete());
+    if (S.localMode) { await this.keep({ col, id, kind: 'delete', data: null }); S[col] = S[col].filter(x => x.id !== id); return; }
     S[col] = S[col].filter(x => x.id !== id); this.persist();
   },
   async setTrends(list) {
     S.trends = list;
-    if (S.live) await this.fs.collection('config').doc('trends').set({ list }); else this.persist();
+    if (S.live) await this.settle(this.fs.collection('config').doc('trends').set({ list })); else if (S.localMode) await this.keep({ col: 'config', id: 'trends', kind: 'set', data: { list } }); else this.persist();
+  },
+  async setShowcases(list) {
+    S.showcases = list;
+    if (S.live) await this.settle(this.fs.collection('config').doc('showcases').set({ list })); else if (S.localMode) await this.keep({ col: 'config', id: 'showcases', kind: 'set', data: { list } }); else this.persist();
   }
 };
 
@@ -324,26 +512,41 @@ function samplePhoto(label, hue) {
 }
 function seedDemo() {
   const t0 = Date.UTC(2027, 0, 12, 17, 0);
-  const N = (id, company, contact, rep, categories, budget, qty, projects, inHands, vibes, notes) => ({ id, company, contact, email: contact.split(' ')[0].toLowerCase() + '@example.com', rep, categories, budget, qty, projects, inHands, vibes, notes, created: t0 - 86400000 * 20, source: 'sample' });
+  const N = (id, company, contact, rep, categories, budget, qty, projects, inHands, vibes, notes, showcase, headcount, showWants) => ({ id, company, contact, email: contact.split(' ')[0].toLowerCase() + '@example.com', rep, categories, budget, qty, projects, inHands, vibes, notes, showcase, headcount, showWants, created: t0 - 86400000 * 20, source: 'sample' });
   S.needs = [
-    N('n1', 'Trinity Bend Credit Union', 'Maria Lopez', 'Lexi', ['Drinkware', 'Bags'], '$15 to $30', '150 to 500', 'Member appreciation month', '2027-04-15', ['Premium', 'Eco-friendly'], 'No plastic water bottles.'),
-    N('n2', 'Cowtown Roofing Co.', 'Dale Harper', 'Stephen', ['Apparel', 'Headwear'], '$15 to $30', '50 to 150', 'Crew uniforms for summer', '2027-05-01', ['Classic'], 'Needs moisture-wicking.'),
-    N('n3', 'Panther Creek ISD', 'Tasha Green', 'Shannon', ['Wellness', 'Office and desk', 'Kits and bundles'], '$5 to $15', '500 to 1,000', 'Teacher appreciation week', '2027-05-03', ['Fun and playful'], ''),
-    N('n4', 'Northside Dental Group', 'Kevin Tran', 'Julia', ['Tech', 'Event giveaways'], 'Under $5', '1,000 and up', 'Health fair booth', '2027-03-20', ['Techy', 'Fun and playful'], 'Logo is light blue.'),
-    N('n5', 'Alamo Ridge Builders', 'Rachel Kim', 'Amy', ['Outdoor', 'Drinkware'], '$30 to $60', '50 to 150', 'Client closing gifts', '', ['Premium', 'Outdoorsy', 'USA-made'], ''),
-    N('n6', 'Prairie Hops Brewing', 'Sam Ortiz', 'Debbie', ['Apparel', 'Home and kitchen'], '$5 to $15', '150 to 500', 'Taproom merch refresh', '2027-03-01', ['Classic', 'Fun and playful'], 'Wants a retro look.')
+    N('n1', 'Trinity Bend Credit Union', 'Maria Lopez', 'Lexi', ['Drinkware', 'Bags'], '$15 to $30', '150 to 500', 'Member appreciation month', '2027-04-15', ['Premium', 'Eco-friendly'], 'No plastic water bottles.', ['jan'], '3 to 5', 'Drinkware and bags for member gifts'),
+    N('n2', 'Cowtown Roofing Co.', 'Dale Harper', 'Stephen', ['Apparel', 'Headwear'], '$15 to $30', '50 to 150', 'Crew uniforms for summer', '2027-05-01', ['Classic'], 'Needs moisture-wicking.', ['feb'], '2 people', ''),
+    N('n3', 'Panther Creek ISD', 'Tasha Green', 'Shannon', ['Wellness', 'Office and desk', 'Kits and bundles'], '$5 to $15', '500 to 1,000', 'Teacher appreciation week', '2027-05-03', ['Fun and playful'], '', ['jan', 'feb'], '6 or more', 'Teacher gift kits'),
+    N('n4', 'Northside Dental Group', 'Kevin Tran', 'Julia', ['Tech', 'Event giveaways'], 'Under $5', '1,000 and up', 'Health fair booth', '2027-03-20', ['Techy', 'Fun and playful'], 'Logo is light blue.', ['none'], '', ''),
+    N('n5', 'Alamo Ridge Builders', 'Rachel Kim', 'Amy', ['Outdoor', 'Drinkware'], '$30 to $60', '50 to 150', 'Client closing gifts', '', ['Premium', 'Outdoorsy', 'USA-made'], '', [], '', ''),
+    N('n6', 'Prairie Hops Brewing', 'Sam Ortiz', 'Debbie', ['Apparel', 'Home and kitchen'], '$5 to $15', '150 to 500', 'Taproom merch refresh', '2027-03-01', ['Classic', 'Fun and playful'], 'Wants a retro look.', ['feb'], 'Just me', 'Retro tees and glassware')
   ];
+  const C = (id, company, contact, rep, priority) => ({ id, company, contact, email: contact.split(' ')[0].toLowerCase() + '@example.com', rep, priority, created: t0 - 86400000 * 30, sample: true });
+  S.clients = [
+    C('c1', 'Trinity Bend Credit Union', 'Maria Lopez', 'Lexi', true),
+    C('c2', 'Cowtown Roofing Co.', 'Dale Harper', 'Stephen', false),
+    C('c3', 'Panther Creek ISD', 'Tasha Green', 'Shannon', true),
+    C('c4', 'Northside Dental Group', 'Kevin Tran', 'Julia', false),
+    C('c5', 'Alamo Ridge Builders', 'Rachel Kim', 'Amy', false),
+    C('c7', 'Magnolia Event Co.', 'Priya Shah', 'Lexi', true),
+    C('c8', 'Riverbend Animal Clinic', 'Jo Martin', 'Debbie', false),
+    C('c9', 'Lone Oak Logistics', 'Marcus Webb', 'Stephen', true),
+    C('c10', 'Bluebonnet Realty Group', 'Carla Diaz', 'Julia', false),
+    C('c11', 'Stockyard Fitness', 'Ty Brooks', 'Shannon', false),
+    C('c12', 'Hillcrest Senior Living', 'Ann Cole', 'Amy', true)
+  ];
+  S.showcases = DEFAULT_SHOWCASES.map(x => Object.assign({}, x));
   const F = (i, item, hue, vendor, booth, clients, trends, extra) => Object.assign({ id: 'f' + i, code: 'PPAI27-' + ['K3F9', 'M7QA', 'R2XD', 'B8NT', 'W4HC', 'J6PL', 'T9EZ', 'H5VU', 'C2SY', 'P8GR', 'D3LK'][i], photo: samplePhoto(item, hue), vendor, booth, item, price: '', special: '', notes: '', clients, trends, pick: false, by: ['Lexi', 'Stephen', 'Shannon'][i % 3], created: t0 + (i < 6 ? i * 2400000 : 86400000 + (i - 6) * 2400000), sample: true }, extra || {});
   S.finds = [
-    F(0, 'Recycled canvas tote', 28, 'Lone Star Bags Co.', '2417', ['n1'], ['Recycled and eco materials', 'Earth tones and muted color'], { price: 'Around $9 at 250', special: 'Free setup through Feb 28', pick: true }),
+    F(0, 'Recycled canvas tote', 28, 'Lone Star Bags Co.', '2417', ['n1'], ['Recycled and eco materials', 'Earth tones and muted color'], { price: 'Around $9 at 250', minQty: '100', special: 'Free setup through Feb 28', pick: true }),
     F(1, 'Sherpa-lined trucker jacket', 18, 'Canyon Apparel', '1830', ['n2', 'n6'], ['Texture: corduroy, waffle, sherpa', 'Vintage and heritage look'], { price: 'Around $34', pick: true }),
-    F(2, 'Ceramic-lined tumbler', 200, 'Summit Drinkware', '3105', ['n1', 'n5'], ['Elevated drinkware', 'Earth tones and muted color'], { price: '$18 to $22', special: '10% off orders placed by Mar 1' }),
+    F(2, 'Ceramic-lined tumbler', 200, 'Summit Drinkware', '3105', ['n1', 'n5'], ['Elevated drinkware', 'Earth tones and muted color'], { price: '$18 to $22', minQty: '48', special: '10% off orders placed by Mar 1' }),
     F(3, 'Magnetic wireless charger', 220, 'Brightline Tech', '4422', ['n4'], ['Tech that charges'], { price: 'Around $6 at 1,000' }),
     F(4, 'Corduroy rope hat', 35, 'Canyon Apparel', '1830', ['n2', 'n6'], ['Texture: corduroy, waffle, sherpa', 'Vintage and heritage look'], { pick: true }),
     F(5, 'Weekend camp blanket', 140, 'Mesa Outdoor Goods', '2960', ['n5'], ['Outdoor and adventure gear', 'Earth tones and muted color'], { price: 'Around $42' }),
     F(6, 'Self-care desk kit', 320, 'Juniper Wellness', '1204', ['n3'], ['Wellness and self-care', 'Curated kits and bundles'], { price: 'Around $12', pick: true }),
     F(7, 'Embroidered patch beanie', 0, 'Canyon Apparel', '1830', ['n6'], ['Patches and embroidery over print'], {}),
-    F(8, 'Waffle-knit blanket', 30, 'Juniper Wellness', '1204', [], ['Texture: corduroy, waffle, sherpa', 'Wellness and self-care'], {}),
+    F(8, 'Waffle-knit blanket', 30, 'Juniper Wellness', '1204', ['c12'], ['Texture: corduroy, waffle, sherpa', 'Wellness and self-care'], {}),
     F(9, 'Solar power bank', 100, 'Mesa Outdoor Goods', '2960', ['n4'], ['Tech that charges', 'Outdoor and adventure gear', 'Recycled and eco materials'], {}),
     F(10, 'Stoneware mug set', 24, 'Summit Drinkware', '3105', ['n6'], ['Earth tones and muted color', 'Elevated drinkware'], {})
   ];
@@ -352,11 +555,11 @@ function seedDemo() {
 }
 
 /* ---------- forms ---------- */
-const newItemForm = (vendor, booth) => ({ mode: 'item', id: null, code: null, photo: null, colors: null, vendor: vendor || '', booth: booth || '', item: '', price: '', special: '', notes: '', clients: [], trends: [], pick: false, newTrend: '' });
-const newAsk = rep => ({ rep: rep || '', company: '', contact: '', email: '', categories: [], budget: '', qty: '', projects: '', inHands: '', vibes: [], notes: '' });
+const newItemForm = (vendor, booth) => ({ mode: 'item', id: null, code: null, photo: null, colors: null, vendor: vendor || '', booth: booth || '', item: '', price: '', minQty: '', special: '', notes: '', clients: [], trends: [], pick: false, newTrend: '', clientQ: '', newClientRep: '' });
+const newAsk = rep => ({ rep: rep || '', company: '', contact: '', email: '', categories: [], budget: '', qty: '', projects: '', inHands: '', vibes: [], notes: '', showcase: [], headcount: '', showWants: '', clientId: '' });
 
 async function compressPhoto(file) {
-  const max = S.live ? 1280 : 900, q = S.live ? 0.72 : 0.62;
+  const max = LIVE_APP ? 1280 : 900, q = LIVE_APP ? 0.72 : 0.62;
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('That file is not a photo this browser can read.')); i.src = url; });
@@ -383,9 +586,10 @@ async function saveForm() {
   S.saving = true; render();
   try {
     const prev = S.finds.find(x => x.id === f.id) || {};
-    const obj = Object.assign({}, prev, { id: f.id || uid(), code: f.code || newCode(), photo: f.photo || null, colors: f.photo ? (f.colors || null) : null, vendor: f.vendor.trim(), booth: f.booth.trim(), item: f.item.trim(), price: f.price.trim(), special: f.special.trim(), notes: f.notes.trim(), clients: f.clients.slice(), trends: f.trends.slice(), pick: !!f.pick, by: prev.by || S.user, created: prev.created || Date.now() });
+    const obj = Object.assign({}, prev, { id: f.id || uid(), code: f.code || newCode(), photo: f.photo || null, colors: f.photo ? (f.colors || null) : null, vendor: f.vendor.trim(), booth: f.booth.trim(), item: f.item.trim(), price: f.price.trim(), minQty: (f.minQty || '').trim(), special: f.special.trim(), notes: f.notes.trim(), clients: f.clients.slice(), trends: f.trends.slice(), pick: !!f.pick, by: prev.by || S.user, created: prev.created || Date.now() });
     await store.save('finds', obj);
-    toast(f.id ? `Updated ${obj.code}` : `Saved ${obj.code}. Same booth is ready for the next one.`);
+    const later = S.localMode ? " It's on this phone and uploads when the app connects." : (S.live && !navigator.onLine ? ' No service, so it uploads when you have signal.' : '');
+    toast(f.id ? `Updated ${obj.code}.${later}` : `Saved ${obj.code}.${later || ' Same booth is ready for the next one.'}`);
     S.form = newItemForm(obj.vendor, obj.booth);
   } catch (e) { toast('Not saved: ' + e.message); }
   S.saving = false; render(); window.scrollTo({ top: 0 });
@@ -393,13 +597,15 @@ async function saveForm() {
 
 async function submitAsk() {
   const a = S.ask;
+  if (S.askError) return toast("We can't connect right now. Check your internet and try again.");
   if (!a.company.trim() || !a.contact.trim()) return toast('Add your company and your name.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email.trim())) return toast('Add an email we can reach you at.');
   if (!a.rep) return toast('Pick your Branding Specialist.');
   if (!a.categories.length) return toast('Pick at least one category you are shopping for.');
   S.saving = true; render();
   try {
-    await store.save('needs', { id: uid(), company: a.company.trim(), contact: a.contact.trim(), email: a.email.trim(), rep: a.rep, categories: a.categories, budget: a.budget, qty: a.qty, projects: a.projects.trim(), inHands: a.inHands, vibes: a.vibes, notes: a.notes.trim(), created: Date.now(), source: 'client' });
+    const going = a.showcase.length && !a.showcase.includes('none');
+    await store.save('needs', { id: uid(), clientId: a.clientId || '', company: a.company.trim(), contact: a.contact.trim(), email: a.email.trim(), rep: a.rep, categories: a.categories, budget: a.budget, qty: a.qty, projects: a.projects.trim(), inHands: a.inHands, vibes: a.vibes, notes: a.notes.trim(), showcase: a.showcase.slice(), headcount: going ? a.headcount : '', showWants: going ? a.showWants.trim() : '', created: Date.now(), source: 'client' });
     S.askDone = true;
   } catch (e) { toast('That did not go through: ' + e.message); }
   S.saving = false; render(); window.scrollTo({ top: 0 });
@@ -494,10 +700,24 @@ function download(blob, name) {
 }
 const photoFile = f => `${f.code} ${slug(f.vendor)}.jpg`;
 function findRow(f, n) {
-  return { 'Find ID': f.code, 'Client': n ? n.company : '', 'Vendor': f.vendor, 'Booth': f.booth, 'Item': f.item, 'Price notes': f.price, 'Show special': f.special, 'Trends': (f.trends || []).join(', '), 'Main colors': colorText(f), 'Notes': f.notes, 'Report pick': f.pick ? 'Yes' : '', 'Captured by': f.by, 'Captured': fmtTime(f.created), 'Photo file': f.photo ? photoFile(f) : '' };
+  return { 'Find ID': f.code, 'Client': n ? n.company : '', 'Vendor': f.vendor, 'Booth': f.booth, 'Item': f.item, 'Price notes': f.price, 'Minimum qty': f.minQty || '', 'Show special': f.special, 'Trends': (f.trends || []).join(', '), 'Main colors': colorText(f), 'Notes': f.notes, 'Report pick': f.pick ? 'Yes' : '', 'Captured by': f.by, 'Captured': fmtTime(f.created), 'Photo file': f.photo ? photoFile(f) : '' };
 }
 function needRow(n) {
-  return { 'Client': n.company, 'Contact': n.contact, 'Email': n.email, 'Branding Specialist': n.rep, 'Categories': (n.categories || []).join(', '), 'Budget per piece': n.budget, 'Quantity': n.qty, 'Projects': n.projects, 'In-hands date': n.inHands, 'Vibe': (n.vibes || []).join(', '), 'Notes': n.notes, 'Ideas tagged': findsForNeed(n.id).length };
+  const rw = rowByTag(n.id);
+  return { 'Client': n.company, 'Contact': n.contact, 'Email': n.email, 'Branding Specialist': n.rep, 'Categories': (n.categories || []).join(', '), 'Budget per piece': n.budget, 'Quantity': n.qty, 'Projects': n.projects, 'In-hands date': n.inHands, 'Vibe': (n.vibes || []).join(', '), 'Notes': n.notes, 'Showcase': showcaseText(n), 'Wants to see': n.showWants || '', 'Sent on': fmtTime(n.created), 'Ideas tagged': rw ? findsForRow(rw).length : 0 };
+}
+function clientRow(r) {
+  return { 'Client': r.company, 'Contact': r.contact, 'Email': r.email, 'Branding Specialist': r.rep, 'Priority': r.priority ? 'Yes' : '', 'Status': statusText(r), 'Sent on': r.need ? fmtTime(r.need.created) : '', 'Showcase': r.need ? showcaseText(r.need) : '', 'Ideas tagged': findsForRow(r).length };
+}
+function clientsWorkbook() {
+  const all = rows().slice().sort((a, b) => (a.rep || 'zz').localeCompare(b.rep || 'zz') || a.company.localeCompare(b.company));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, sheetFrom(all.filter(r => r.priority && !r.need).map(clientRow), 'Every priority client has sent their list.'), 'Follow up');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(all.map(clientRow), 'No clients yet.'), 'All clients');
+  const rsvps = wishLists().filter(n => (n.showcase || []).length && !(n.showcase || []).includes('none'));
+  XLSX.utils.book_append_sheet(wb, sheetFrom(rsvps.map(n => ({ 'Client': n.company, 'Contact': n.contact, 'Email': n.email, 'Branding Specialist': n.rep, 'Showcase': (n.showcase || []).map(id => { const x = S.showcases.find(y => y.id === id); return x ? showcaseLabel(x) : id; }).join(' and '), 'Headcount': n.headcount || '', 'Wants to see': n.showWants || '' })), 'No showcase RSVPs yet.'), 'Showcase RSVPs');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(wishLists().map(needRow), 'No wish lists yet.'), 'Wish lists');
+  return wb;
 }
 function sheetFrom(rows, emptyNote) {
   const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Note: emptyNote }]);
@@ -506,11 +726,12 @@ function sheetFrom(rows, emptyNote) {
   return ws;
 }
 function repWorkbook(rep) {
-  const needs = S.needs.filter(n => n.rep === rep);
-  const rows = []; needs.forEach(n => findsForNeed(n.id).forEach(f => rows.push(findRow(f, n))));
+  const rs = repRows(rep), out = [];
+  rs.forEach(r => findsForRow(r).forEach(f => out.push(findRow(f, r))));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, sheetFrom(rows, 'No finds tagged to these clients yet.'), 'Ideas by client');
-  XLSX.utils.book_append_sheet(wb, sheetFrom(needs.map(needRow), 'No client asks for this Branding Specialist.'), 'Client asks');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(out, 'No finds tagged to these clients yet.'), 'Ideas by client');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(rs.filter(r => r.need).map(r => needRow(r.need)), 'No wish lists for this Branding Specialist yet.'), 'Wish lists');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(rows().filter(r => r.rep === rep).map(clientRow), 'No clients for this Branding Specialist.'), 'Client status');
   return wb;
 }
 const wbBlob = wb => new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -521,22 +742,24 @@ function trendWorkbook() {
   const days = colorDays(), byDay = Object.fromEntries(days.map(d => [d, colorReport(d)]));
   const crows = colorReport('').rows.map(c => { const o = { 'Color family': c.k, 'Share of all photos': Math.round(c.share * 100) + '%', 'Finds where it leads': c.lead }; days.forEach(d => { const hit = byDay[d].rows.find(x => x.k === c.k); o[DAY_NAMES[d] || d] = hit ? Math.round(hit.share * 100) + '%' : '0%'; }); return o; });
   XLSX.utils.book_append_sheet(wb, sheetFrom(crows, 'No photos read yet.'), 'Color report');
-  XLSX.utils.book_append_sheet(wb, sheetFrom(S.finds.map(f => findRow(f, null)).map((r, i) => Object.assign(r, { 'Client': (S.finds[i].clients || []).map(id => (needById(id) || {}).company).filter(Boolean).join(', ') })), 'No finds yet.'), 'All finds');
+  XLSX.utils.book_append_sheet(wb, sheetFrom(S.finds.map(f => findRow(f, null)).map((r, i) => Object.assign(r, { 'Client': [...new Set((S.finds[i].clients || []).map(rowByTag).filter(Boolean))].map(x => x.company).join(', ') })), 'No finds yet.'), 'All finds');
   return wb;
 }
 async function runExport(kind, rep) {
   try {
+    ROWS = null;
     toast('Building your file...');
     await loadScript(LIBS.xlsx);
+    if (kind === 'clientsxlsx') return download(wbBlob(clientsWorkbook()), 'PPAI27 clients and showcase RSVPs.xlsx');
     if (kind === 'repxlsx') return download(wbBlob(repWorkbook(rep)), `PPAI27 ${rep} packet.xlsx`);
     if (kind === 'trendxlsx') return download(wbBlob(trendWorkbook()), 'PPAI27 trend tally.xlsx');
     await loadScript(LIBS.zip);
     const zip = new JSZip();
     if (kind === 'repzip') {
       zip.file(`PPAI27 ${rep} packet.xlsx`, XLSX.write(repWorkbook(rep), { type: 'array', bookType: 'xlsx' }));
-      S.needs.filter(n => n.rep === rep).forEach(n => {
-        const dir = zip.folder(slug(n.company)); const fs = findsForNeed(n.id);
-        dir.file('notes.txt', [`${n.company} (${n.contact})`, `Asked for: ${(n.categories || []).join(', ')}`, `Budget: ${n.budget || 'n/a'}   Qty: ${n.qty || 'n/a'}`, n.projects ? `Project: ${n.projects}${n.inHands ? ' by ' + fmtDate(n.inHands) : ''}` : '', '', ...fs.map(f => `${f.code}  ${f.vendor} booth ${f.booth}  ${f.item}${f.price ? '  ' + f.price : ''}${f.special ? '  SPECIAL: ' + f.special : ''}${f.notes ? '  ' + f.notes : ''}`)].filter(l => l !== null).join('\n'));
+      repRows(rep).forEach(rw => {
+        const n = rw.need || {}, dir = zip.folder(slug(rw.company)), fs = findsForRow(rw);
+        dir.file('notes.txt', [`${rw.company}${rw.contact ? ` (${rw.contact})` : ''}`, `Status: ${statusText(rw)}`, rw.need ? `Asked for: ${(n.categories || []).join(', ')}` : '', rw.need ? `Budget: ${n.budget || 'n/a'}   Qty: ${n.qty || 'n/a'}` : '', n.projects ? `Project: ${n.projects}${n.inHands ? ' by ' + fmtDate(n.inHands) : ''}` : '', rw.need && showcaseText(n) ? `Showcase: ${showcaseText(n)}` : '', '', ...fs.map(f => `${f.code}  ${f.vendor} booth ${f.booth}  ${f.item}${f.price ? '  ' + f.price : ''}${f.minQty ? '  MIN ' + f.minQty : ''}${f.special ? '  SPECIAL: ' + f.special : ''}${f.notes ? '  ' + f.notes : ''}`)].filter(l => l !== null).join('\n'));
         fs.forEach(f => { if (f.photo) dir.file(photoFile(f), f.photo.split(',')[1], { base64: true }); });
       });
       return download(await zip.generateAsync({ type: 'blob' }), `PPAI27 ${rep} packet.zip`);
@@ -562,9 +785,16 @@ const ICON = {
 };
 
 function header(sub) {
-  return `<header class="top gutter"><div class="wrap"><span class="chip-logo"><img src="${LOGO}" alt="Toro Brandabulls"></span><div class="grow"><h1>PPAI Roundup '27</h1><div class="sub">${esc(sub || 'Mandalay Bay, Jan 12 to 14')}</div></div>${S.unlocked && S.user && !ASK_REP && !S.askPreview ? `<button class="who" data-act="switch-user" aria-label="Switch person">${esc(S.user)}</button>` : ''}</div></header>`;
+  return `<header class="top gutter"><div class="wrap"><span class="chip-logo"><img src="${LOGO}" alt="Toro Brandabulls"></span><div class="grow"><h1>PPAI Roundup '27</h1><div class="sub">${esc(sub || 'Mandalay Bay, Jan 12 to 14')}</div></div>${S.unlocked && S.user && !IS_ASK && !S.askPreview ? `<button class="who" data-act="switch-user" aria-label="Switch person">${esc(S.user)}</button>` : ''}</div></header>`;
 }
-const demoBanner = () => S.live ? '' : `<div class="banner gutter"><div class="wrap">Demo mode. Sample clients and finds are examples, and anything you add stays on this device.</div></div>`;
+const demoBanner = () => {
+  if (!LIVE_APP) return `<div class="banner gutter"><div class="wrap">Demo mode. Sample clients and finds are examples, and anything you add stays on this device.</div></div>`;
+  if (S.localMode) { const w = S.pendingIds.size; return `<div class="banner gutter"><div class="wrap"><b>Can't connect to the internet.</b> Keep snapping. Everything saves on this phone and uploads as soon as the app connects.${w ? ` ${plural(w, 'item')} waiting.` : ''} Finds from before show up again once you're connected.</div></div>`; }
+  const n = S.pendingIds.size, waiting = n ? ` ${plural(n, 'item')} waiting to upload.` : '';
+  if (!S.online) return `<div class="banner gutter"><div class="wrap"><b>No service.</b> Keep snapping. Finds save on this phone and upload on their own when you have signal.${waiting}${S.offlineOK ? '' : ' Keep this page open until then.'}</div></div>`;
+  if (n) return `<div class="banner gutter"><div class="wrap">Uploading ${plural(n, 'item')} saved while you had no service...</div></div>`;
+  return '';
+};
 
 function viewGate() {
   const g = S.gate;
@@ -578,12 +808,15 @@ function viewGate() {
 }
 
 function viewAsk() {
-  const a = S.ask, locked = !!ASK_REP && REPS.includes(ASK_REP);
-  const top = (S.askPreview ? `<div class="preview-bar gutter"><div class="wrap">This is what clients see.<button data-act="ask-close">Back to the app</button></div></div>` : '') + header('PPAI Expo, January 2027');
-  if (S.askDone) return top + `<main class="ask gutter"><div class="wrap stack"><div class="hero-ask"><h2>Got it. Thank you!</h2><p>${esc(a.rep || 'Your Branding Specialist')} will have your list in hand on the show floor. Watch for fresh ideas after the show.</p></div>${S.askPreview ? `<button class="btn line block" data-act="ask-again">Fill out another</button>` : ''}</div></main>`;
+  const a = S.ask, locked = IS_ASK && REPS.includes(ASK_REP);
+  const top = (S.askPreview ? `<div class="preview-bar gutter"><div class="wrap">This is what clients see.<button data-act="ask-close">Back to the app</button></div></div>` : '') + header('Going shopping for you');
+  const going = a.showcase.length && !a.showcase.includes('none');
+  if (S.askError) return top + `<main class="ask gutter"><div class="wrap stack"><div class="card stack"><h2>We can't connect right now</h2><p style="margin:0">Check your internet connection. This page will try again on its own, or you can refresh it in a minute.</p></div></div></main>`;
+  if (S.askDone) return top + `<main class="ask gutter"><div class="wrap stack"><div class="hero-ask"><h2>Your list is in our cart!</h2><p>${esc(a.rep || 'Your Branding Specialist')} will have it in hand on the show floor in Las Vegas. Watch for fresh ideas after the show${going ? ', and we\'ll save you a spot at the showcase' : ''}.</p></div>${S.askPreview ? `<button class="btn line block" data-act="ask-again">Fill out another</button>` : ''}</div></main>`;
+  const scs = S.showcases.filter(x => x.name);
   const pills = (key, opts, multi) => `<div class="chips">${opts.map(o => { const on = multi ? a[key].includes(o) : a[key] === o; return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="ask-pick" data-k="${key}" data-v="${esc(o)}" data-multi="${multi ? 1 : 0}" aria-pressed="${on}">${esc(o)}</button>`; }).join('')}</div>`;
   return top + `<main class="ask gutter"><div class="wrap stack">
-  <div class="hero-ask"><h2>We're shopping for you in Vegas!</h2><p>${locked ? esc(ASK_REP) + ', your Branding Specialist, is' : 'Your TORO Branding Specialist is'} heading to the PPAI Expo in January. It's the biggest promo products show of the year. Tell us what's on your 2027 radar and we'll bring fresh ideas your way after the show.</p></div>
+  <div class="hero-ask"><h2>We're going shopping for you!</h2><p>${locked ? esc(ASK_REP) + ', your Branding Specialist, is' : 'Your Toro Brandabulls Branding Specialist is'} heading to the PPAI Expo in Las Vegas this January. It's the biggest promo products show of the year. Fill our cart with what's on your 2027 list and we'll bring the best finds back to you.</p></div>
   <form class="card stack" id="askForm" novalidate>
     <div class="two"><label class="f"><span>Company <b>*</b></span><input type="text" id="ask-company" data-bind="ask.company" value="${esc(a.company)}" autocomplete="organization"></label>
     <label class="f"><span>Your name <b>*</b></span><input type="text" id="ask-contact" data-bind="ask.contact" value="${esc(a.contact)}" autocomplete="name"></label></div>
@@ -596,7 +829,12 @@ function viewAsk() {
     <label class="f"><span>Earliest in-hands date</span><input type="date" id="ask-inhands" data-bind="ask.inHands" value="${esc(a.inHands)}"></label></div>
     <div class="stack" style="gap:8px"><span class="eyebrow">Your vibe</span>${pills('vibes', VIBES, true)}</div>
     <label class="f"><span>Must-haves or things to avoid</span><textarea id="ask-notes" data-bind="ask.notes" placeholder="Brand colors, sustainability goals, items you're tired of...">${esc(a.notes)}</textarea></label>
-    <button class="btn block" type="submit" ${S.saving ? 'disabled' : ''}>${S.saving ? 'Sending...' : 'Send my wish list'}</button>
+    ${scs.length ? `<div class="stack showcase-box" style="gap:12px"><div><span class="eyebrow">Come see it in person</span><h3 style="margin-top:4px">Join us at a Brandabulls Live! showcase</h3><p class="small muted" style="margin:4px 0 0">We'll bring the best of Vegas home and set it out for you to see and touch.</p></div>
+      <div class="chips">${scs.map(x => { const on = a.showcase.includes(x.id); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="ask-show" data-v="${esc(x.id)}" aria-pressed="${on}">${esc(showcaseLabel(x))}</button>`; }).join('')}<button type="button" class="chip ${a.showcase.includes('none') ? 'on' : ''}" data-act="ask-show" data-v="none" aria-pressed="${a.showcase.includes('none')}">Can't make it</button></div>
+      ${going ? `<div class="stack" style="gap:8px"><span class="eyebrow">How many from your team?</span>${pills('headcount', HEADS, false)}</div>
+      <label class="f"><span>What would you like to see there?</span><textarea id="ask-showwants" data-bind="ask.showWants" placeholder="Products or categories you want to get your hands on...">${esc(a.showWants)}</textarea></label>` : ''}
+    </div>` : ''}
+    <button class="btn block" type="submit" ${S.saving ? 'disabled' : ''}>${S.saving ? 'Sending...' : 'Send my shopping list'}</button>
     <p class="small muted" style="margin:0">Takes about two minutes. We'll only use this to shop for you.</p>
   </form></div></main>`;
 }
@@ -604,7 +842,14 @@ function viewAsk() {
 function viewSnap() {
   const f = S.form;
   const vendors = vendorsKnown();
-  const byRep = REPS.map(r => [r, S.needs.filter(n => n.rep === r)]).filter(x => x[1].length);
+  const tagOn = r => f.clients.some(id => tagIds(r).includes(id));
+  const tq = lower(f.clientQ);
+  const tagRows = rows().filter(r => r.need || r.priority || tagOn(r));
+  const byRep = [...REPS, ''].map(rp => [rp, tagRows.filter(r => (REPS.includes(r.rep) ? r.rep : '') === rp)]).filter(x => x[1].length);
+  const hits = tq ? rows().filter(r => lower(`${r.company} ${r.contact} ${r.email}`).includes(tq)).sort((a, b) => a.company.localeCompare(b.company)) : [];
+  const exact = tq && rows().some(r => lower(r.company) === tq);
+  const ncRep = f.newClientRep || (REPS.includes(S.user) ? S.user : '');
+  const tagChip = n => { const on = tagOn(n); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="tog-client" data-v="${esc(n.key)}" aria-pressed="${on}">${n.priority && !n.need ? '★ ' : ''}${esc(n.company)}</button>`; };
   const trendChips = allTrends().map(t => { const on = f.trends.includes(t); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="tog-trend" data-v="${esc(t)}" aria-pressed="${on}">${esc(t)}</button>`; }).join('');
   return `<div class="stack">
   ${f.id ? `<div class="banner" style="border-radius:10px;border:0"><div class="wrap gutter row between" style="padding-block:8px">Editing ${esc(f.code)}<button class="btn sm ghost" data-act="cancel-edit">Cancel</button></div></div>` : ''}
@@ -616,11 +861,18 @@ function viewSnap() {
     <datalist id="vendorList">${vendors.map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist>
     <label class="f"><span>Item name or number</span><input type="text" id="snap-item" data-bind="form.item" value="${esc(f.item)}" autocomplete="off"></label>
     <div class="two"><label class="f"><span>Price notes</span><input type="text" id="snap-price" data-bind="form.price" value="${esc(f.price)}" placeholder="Around $12 at 250" autocomplete="off"></label>
-    <label class="f"><span>Show special</span><input type="text" id="snap-special" data-bind="form.special" value="${esc(f.special)}" placeholder="Free setup through Feb" autocomplete="off"></label></div>
+    <label class="f"><span>Minimum qty</span><input type="text" id="snap-minqty" data-bind="form.minQty" value="${esc(f.minQty || '')}" placeholder="144" inputmode="numeric" autocomplete="off"></label></div>
+    <label class="f"><span>Show special</span><input type="text" id="snap-special" data-bind="form.special" value="${esc(f.special)}" placeholder="Free setup through Feb" autocomplete="off"></label>
     <label class="f"><span>Notes</span><textarea id="snap-notes" data-bind="form.notes" placeholder="Colors, decoration options, lead time...">${esc(f.notes)}</textarea></label>
   </div>
   <div class="card stack"><div class="row between"><h3>Tag to a client</h3><span class="small muted">${f.clients.length ? plural(f.clients.length, 'client') + ' picked' : 'Optional'}</span></div>
-    ${byRep.length ? byRep.map(([r, ns]) => `<div class="stack" style="gap:6px"><span class="eyebrow">${esc(r)}</span><div class="chips">${ns.map(n => { const on = f.clients.includes(n.id); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="tog-client" data-v="${n.id}" aria-pressed="${on}">${esc(n.company)}</button>`; }).join('')}</div></div>`).join('') : '<p class="muted small" style="margin:0">Client asks show up here once clients fill out the form.</p>'}
+    <input type="search" id="snap-clientq" data-bind="form.clientQ" value="${esc(f.clientQ)}" placeholder="Search your whole client list" aria-label="Search your whole client list" autocomplete="off">
+    ${tq ? `${hits.length ? `<div class="chips">${hits.slice(0, 15).map(tagChip).join('')}</div>${hits.length > 15 ? `<p class="small muted" style="margin:0">${hits.length - 15} more. Keep typing to narrow it down.</p>` : ''}` : `<p class="small muted" style="margin:0">No client matches "${esc(f.clientQ)}".</p>`}
+      ${exact ? '' : `<div class="stack" style="gap:8px;border-top:1px solid var(--line);padding-top:12px"><span class="eyebrow">Not on the list? Add them</span>
+      <div class="two wide-left"><div class="small" style="align-self:center">Add <b>${esc(f.clientQ.trim())}</b> as a new client</div>
+      <select id="snap-newclient-rep" data-bind="form.newClientRep" aria-label="Branding Specialist for this client"><option value="" ${ncRep ? '' : 'selected'}>Branding Specialist</option>${REPS.map(rp => `<option value="${esc(rp)}" ${ncRep === rp ? 'selected' : ''}>${esc(rp)}</option>`).join('')}</select></div>
+      <button type="button" class="btn sm ghost" data-act="add-client" style="align-self:flex-start">Add and tag this client</button></div>`}`
+    : (byRep.length ? byRep.map(([rp, ns]) => `<div class="stack" style="gap:6px"><span class="eyebrow">${esc(rp || 'No Branding Specialist')}</span><div class="chips">${ns.map(tagChip).join('')}</div></div>`).join('') + '<p class="small muted" style="margin:0">Showing clients who sent their list and ★ priority clients. Search to tag anyone else.</p>' : '<p class="muted small" style="margin:0">Search above to tag any client, even one who hasn\'t sent their list.</p>')}
   </div>
   <div class="card stack"><div class="row between"><h3>Trends it fits</h3><span class="small muted">${f.trends.length ? plural(f.trends.length, 'trend') : 'Pick any'}</span></div>
     <div class="chips">${trendChips}</div>
@@ -631,25 +883,63 @@ function viewSnap() {
   </div>`;
 }
 
-function viewNeeds() {
-  const reps = REPS.filter(r => S.needs.some(n => n.rep === r));
-  const list = S.needs.filter(n => S.needRep === 'all' || n.rep === S.needRep)
-    .sort((a, b) => (findsForNeed(a.id).length - findsForNeed(b.id).length) || a.company.localeCompare(b.company));
-  const open = S.needs.filter(n => !findsForNeed(n.id).length).length;
-  return `<div class="stack">
-  <div class="sumbar"><div class="sum"><b>${S.needs.length}</b><span>client asks</span></div><div class="sum"><b style="color:${open ? 'var(--warn)' : 'var(--ok)'}">${open}</b><span>still need ideas</span></div><div class="sum"><b>${S.finds.length}</b><span>finds so far</span></div></div>
-  ${reps.length > 1 ? `<div class="chips"><button class="chip ${S.needRep === 'all' ? 'on' : ''}" data-act="need-rep" data-v="all">Everyone</button>${reps.map(r => `<button class="chip ${S.needRep === r ? 'on' : ''}" data-act="need-rep" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>` : ''}
-  ${list.length ? list.map(n => {
-    const fs = findsForNeed(n.id), openThis = S.openNeed === n.id;
-    return `<article class="card need"><div class="need-head"><div class="grow"><h3>${esc(n.company)}</h3><div class="small muted">${esc(n.contact)}${n.source === 'sample' ? ' · example' : ''}</div></div><div class="stack" style="gap:6px;align-items:flex-end">${fs.length ? `<span class="pill ok">${plural(fs.length, 'idea')}</span>` : '<span class="pill no">No ideas yet</span>'}<span class="pill rep">${esc(n.rep)}</span></div></div>
-    <dl><dt>Wants</dt><dd>${esc((n.categories || []).join(', ')) || '<span class="muted">Not given</span>'}</dd>
+function needDetails(n, fs) {
+  const sc = showcaseText(n);
+  return `<dl><dt>Ideas</dt><dd>${fs.length ? `<span class="pill ok">${plural(fs.length, 'idea')}</span>` : '<span class="pill no">No ideas yet</span>'}</dd>
+    <dt>Wants</dt><dd>${esc((n.categories || []).join(', ')) || '<span class="muted">Not given</span>'}</dd>
     <dt>Budget</dt><dd>${n.budget ? esc(n.budget) + ' per piece' : '<span class="muted">Not given</span>'}${n.qty ? ', ' + esc(n.qty) : ''}</dd>
     ${n.projects ? `<dt>Project</dt><dd>${esc(n.projects)}${n.inHands ? ` <span class="muted">(by ${esc(fmtDate(n.inHands))})</span>` : ''}</dd>` : ''}
     ${(n.vibes || []).length ? `<dt>Vibe</dt><dd>${esc(n.vibes.join(', '))}</dd>` : ''}
-    ${n.notes ? `<dt>Notes</dt><dd>${esc(n.notes)}</dd>` : ''}</dl>
-    ${openThis && fs.length ? `<div class="thumbs">${fs.map(f => f.photo ? `<img src="${f.photo}" alt="${esc(f.item || f.vendor)}" data-act="open-find" data-v="${f.id}">` : '').join('')}</div>` : ''}
-    <div class="row" style="margin-top:12px">${fs.length ? `<button class="btn sm ghost" data-act="toggle-need" data-v="${n.id}">${openThis ? 'Hide ideas' : 'Show ideas'}</button>` : ''}<button class="btn sm line" data-act="snap-for" data-v="${n.id}">Snap for this client</button></div></article>`;
-  }).join('') : `<div class="card empty">No client asks yet. Send the client ask link from the Export tab.</div>`}
+    ${n.notes ? `<dt>Notes</dt><dd>${esc(n.notes)}</dd>` : ''}
+    ${sc ? `<dt>Showcase</dt><dd>${esc(sc)}${n.showWants ? ` <span class="muted">(wants to see: ${esc(n.showWants)})</span>` : ''}</dd>` : ''}</dl>`;
+}
+function clientCard(r) {
+  const n = r.need, c = r.client, fs = findsForRow(r), open = S.openNeed === r.key;
+  const pill = n ? '<span class="pill ok">Sent their list</span>' : (r.priority ? '<span class="pill no">Priority, waiting</span>' : '<span class="pill rep">Waiting</span>');
+  const sample = (c && c.sample) || (n && n.source === 'sample');
+  const sub = r.contact || r.email || (c && c.addedBy ? `Added by ${c.addedBy}` : '');
+  const del = c ? (S.confirm === 'delc:' + c.id ? `<button class="btn sm danger" data-act="del-client" data-v="${c.id}">Yes, remove</button><button class="btn sm line" data-act="confirm-clear">Keep</button>` : `<button class="btn sm ghost" data-act="confirm" data-v="delc:${c.id}">Remove</button>`) : '';
+  return `<article class="card need"><div class="need-head"><div class="row grow" style="flex-wrap:nowrap;align-items:flex-start;gap:10px">${c ? `<button class="star-btn ${r.priority ? 'on' : ''}" data-act="tog-priority" data-v="${c.id}" aria-pressed="${r.priority}" aria-label="${r.priority ? 'Remove priority' : 'Mark as priority'}" title="${r.priority ? 'Priority client' : 'Mark as priority'}">${r.priority ? '★' : '☆'}</button>` : ''}<div class="grow"><h3>${esc(r.company)}</h3><div class="small muted">${esc(sub)}${sample ? ' · example' : ''}</div></div></div><div class="stack" style="gap:6px;align-items:flex-end">${pill}<span class="pill rep">${esc(r.rep || 'No rep')}</span></div></div>
+    ${n ? needDetails(n, fs) : (fs.length ? `<p class="small" style="margin:10px 0 0"><span class="pill ok">${plural(fs.length, 'idea')}</span> tagged while we wait on their list</p>` : '')}
+    ${!c ? `<p class="small muted" style="margin:10px 0 0">Sent the form but isn't on your client list yet.</p>` : ''}
+    ${open && fs.length ? `<div class="thumbs">${fs.map(f => f.photo ? `<img src="${f.photo}" alt="${esc(f.item || f.vendor)}" data-act="open-find" data-v="${f.id}">` : '').join('')}</div>` : ''}
+    <div class="row" style="margin-top:12px">${fs.length ? `<button class="btn sm ghost" data-act="toggle-need" data-v="${esc(r.key)}">${open ? 'Hide ideas' : 'Show ideas'}</button>` : ''}<button class="btn sm line" data-act="snap-for" data-v="${esc(r.key)}">Snap for this client</button>${c && !n ? `<button class="btn sm line" data-act="copy-client-link" data-v="${c.id}">Copy their link</button>` : ''}${!c ? `<button class="btn sm line" data-act="add-from-need" data-v="${n.id}">Add to client list</button>` : ''}${del}</div></article>`;
+}
+function viewImport() {
+  if (!S.imp.open) return `<button class="btn line block" data-act="import-open">${S.clients.length ? 'Add more clients' : 'Add your client list'}</button>`;
+  const p = parseClients(S.imp.text);
+  return `<div class="card stack"><div class="row between"><h3>Add clients</h3><button class="btn sm ghost" data-act="import-close">Close</button></div>
+    <p class="small muted" style="margin:0">Paste rows straight from Excel or an Antera export, or upload the spreadsheet. Columns in this order work best: Company, Contact, Email, Branding Specialist, Priority. A header row is fine. For Priority, use yes or x.</p>
+    <label class="f"><span>Upload a spreadsheet (.xlsx or .csv)</span><input type="file" id="import-file" accept=".xlsx,.xls,.csv,.txt"></label>
+    <label class="f"><span>Or paste here</span><textarea id="import-text" data-bind="imp.text" style="min-height:120px" placeholder="Trinity Bend Credit Union&#9;Maria Lopez&#9;maria@example.com&#9;Lexi&#9;yes">${esc(S.imp.text)}</textarea></label>
+    ${p.rows.length ? `<p class="small" style="margin:0"><b>${plural(p.rows.length, 'client')}</b> ready${p.upd ? `, ${p.upd} already on the list will be updated` : ''}${p.noRep ? `. ${p.noRep} ${p.noRep === 1 ? 'has' : 'have'} no Branding Specialist matched` : ''}.</p>
+    <div class="imp-wrap"><table><thead><tr><th>Company</th><th>Contact</th><th>Email</th><th>Rep</th><th>Priority</th></tr></thead><tbody>${p.rows.slice(0, 5).map(o => `<tr><td>${esc(o.company)}</td><td>${esc(o.contact)}</td><td>${esc(o.email)}</td><td>${esc(o.rep || '?')}</td><td>${o.priority ? '★' : ''}</td></tr>`).join('')}</tbody></table></div>${p.rows.length > 5 ? `<p class="small muted" style="margin:0">Plus ${p.rows.length - 5} more.</p>` : ''}` : (S.imp.text.trim() ? `<p class="small muted" style="margin:0">Tap outside the box to see a preview.</p>` : '')}
+    <button class="btn" data-act="import-run" ${S.saving || !p.rows.length ? 'disabled' : ''}>${S.saving ? 'Adding...' : 'Add to client list'}</button>
+  </div>`;
+}
+function showcaseSummary() {
+  const stats = S.showcases.filter(x => x.name).map(x => { const ns = wishLists().filter(n => (n.showcase || []).includes(x.id)); return { x, co: ns.length, ppl: ns.reduce((t, n) => t + (HEAD_N[n.headcount] || 1), 0) }; });
+  if (!stats.some(st => st.co)) return '';
+  return `<div class="card stack" style="gap:8px"><h3>Showcase RSVPs</h3>${stats.map(st => `<div class="row between small"><span>${esc(showcaseLabel(st.x))}</span><span><b>${plural(st.co, 'company', 'companies')}</b>, about ${plural(st.ppl, 'person', 'people')}</span></div>`).join('')}</div>`;
+}
+function viewClients() {
+  const all = rows();
+  const reps = REPS.filter(rp => all.some(x => x.rep === rp));
+  const sent = all.filter(x => x.need).length, wait = all.filter(x => x.client && !x.need).length, prio = all.filter(x => x.priority && !x.need).length, extra = all.filter(x => !x.client).length;
+  const q = lower(S.clientQ), st = S.clientStatus;
+  const list = all.filter(x => (S.clientRep === 'all' || (x.rep || '') === S.clientRep) && (st === 'all' || (st === 'sent' && x.need) || (st === 'waiting' && !x.need) || (st === 'priority' && x.priority && !x.need) || (st === 'new' && !x.client)) && (!q || lower(`${x.company} ${x.contact} ${x.email}`).includes(q)))
+    .sort((a, b) => ((b.priority && !b.need) - (a.priority && !a.need)) || ((!b.client) - (!a.client)) || a.company.localeCompare(b.company));
+  const shown = list.slice(0, 150);
+  const chip = (k, label) => `<button class="chip ${st === k ? 'on' : ''}" data-act="client-status" data-v="${k}">${label}</button>`;
+  return `<div class="stack">
+  <div class="sumbar"><div class="sum"><b>${sent}</b><span>sent their list</span></div><div class="sum"><b>${wait}</b><span>still waiting</span></div><div class="sum"><b style="color:${prio ? 'var(--warn)' : 'var(--ok)'}">${prio}</b><span>priority, waiting</span></div></div>
+  ${showcaseSummary()}
+  ${viewImport()}
+  ${all.length ? `<input type="search" id="client-search" value="${esc(S.clientQ)}" placeholder="Search clients" aria-label="Search clients" autocomplete="off">
+  <div class="chips">${chip('all', `All ${all.length}`)}${chip('sent', `Sent their list ${sent}`)}${chip('waiting', `Waiting ${all.length - sent}`)}${chip('priority', `★ Priority, waiting ${prio}`)}${extra ? chip('new', `Not on list ${extra}`) : ''}</div>
+  ${reps.length > 1 ? `<div class="chips"><button class="chip ${S.clientRep === 'all' ? 'on' : ''}" data-act="client-rep" data-v="all">Everyone</button>${reps.map(rp => `<button class="chip ${S.clientRep === rp ? 'on' : ''}" data-act="client-rep" data-v="${esc(rp)}">${esc(rp)}</button>`).join('')}${all.some(x => !x.rep) ? `<button class="chip ${S.clientRep === '' ? 'on' : ''}" data-act="client-rep" data-v="">No rep</button>` : ''}</div>` : ''}
+  ${shown.length ? shown.map(clientCard).join('') : `<div class="card empty">Nobody matches that yet.</div>`}
+  ${list.length > shown.length ? `<p class="small muted" style="text-align:center;margin:0">Showing ${shown.length} of ${list.length}. Search to narrow it down.</p>` : ''}` : `<div class="card empty">Add your client list to see who has sent their shopping list and who you still need to nudge.</div>`}
   </div>`;
 }
 
@@ -687,12 +977,12 @@ function viewFinds() {
     ...COLOR_FAMILIES.map(c => c[0]).filter(k => S.finds.some(f => topColor(f) === k)).map(k => ['c:' + k, 'Mostly ' + k.toLowerCase()]),
     ...[...new Set(S.finds.map(f => f.by).filter(Boolean))].map(p => ['by:' + p, 'Snapped by ' + p]),
     ...allTrends().map(t => ['t:' + t, 'Trend: ' + t]),
-    ...S.needs.map(n => ['n:' + n.id, 'Client: ' + n.company])];
-  const pass = f => ff === 'all' || (ff === 'picks' && f.pick) || (ff === 'untagged' && !(f.clients || []).length) || (ff === 'notrend' && !(f.trends || []).length) || (ff.startsWith('by:') && f.by === ff.slice(3)) || (ff.startsWith('t:') && (f.trends || []).includes(ff.slice(2))) || (ff.startsWith('n:') && (f.clients || []).includes(ff.slice(2))) || (ff.startsWith('c:') && topColor(f) === ff.slice(2));
+    ...rows().filter(x => findsForRow(x).length).map(x => ['n:' + x.key, 'Client: ' + x.company])];
+  const pass = f => ff === 'all' || (ff === 'picks' && f.pick) || (ff === 'untagged' && !(f.clients || []).length) || (ff === 'notrend' && !(f.trends || []).length) || (ff.startsWith('by:') && f.by === ff.slice(3)) || (ff.startsWith('t:') && (f.trends || []).includes(ff.slice(2))) || (ff.startsWith('n:') && (() => { const x = rowByKey(ff.slice(2)); return !!x && (f.clients || []).some(id => tagIds(x).includes(id)); })()) || (ff.startsWith('c:') && topColor(f) === ff.slice(2));
   const list = S.finds.filter(pass);
   return `<div class="stack">
   <select id="find-filter" data-act-change="find-filter" aria-label="Filter finds">${opts.map(([v, l]) => `<option value="${esc(v)}" ${v === ff ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
-  ${list.length ? `<div class="grid">${list.map(f => `<button class="find" data-act="open-find" data-v="${f.id}">${f.photo ? `<img src="${f.photo}" alt="" loading="lazy">` : `<span class="noimg">No photo</span>`}<span class="b" style="display:block"><span class="v" style="display:block">${f.pick ? '<span class="star" title="Trend report pick">★ </span>' : ''}${esc(f.item || f.vendor)}</span><span class="small muted" style="display:block">${esc(f.vendor)}${f.booth ? ' #' + esc(f.booth) : ''}</span><span class="code muted">${esc(f.code)}</span>${swatches(f)}</span></button>`).join('')}</div>` : `<div class="card empty">Nothing matches that filter yet.</div>`}
+  ${list.length ? `<div class="grid">${list.map(f => `<button class="find" data-act="open-find" data-v="${f.id}">${f.photo ? `<img src="${f.photo}" alt="" loading="lazy">` : `<span class="noimg">No photo</span>`}<span class="b" style="display:block"><span class="v" style="display:block">${f.pick ? '<span class="star" title="Trend report pick">★ </span>' : ''}${esc(f.item || f.vendor)}</span><span class="small muted" style="display:block">${esc(f.vendor)}${f.booth ? ' #' + esc(f.booth) : ''}</span><span class="code muted">${esc(f.code)}</span>${S.pendingIds.has(f.id) ? '<span class="pill rep" style="display:table;margin-top:6px">Waiting to upload</span>' : ''}${swatches(f)}</span></button>`).join('')}</div>` : `<div class="card empty">Nothing matches that filter yet.</div>`}
   </div>`;
 }
 
@@ -701,13 +991,20 @@ function viewMore() {
   const linkable = /^https?:/.test(base) && !/claude\.ai|claudeusercontent/.test(base);
   return `<div class="stack">
   <div class="card stack"><h2>Rep packets</h2><p class="muted small" style="margin:0">One packet per Branding Specialist: their clients, the ideas tagged to each one, vendor details and specials. The ZIP adds photos in a folder per client.</p>
-    ${REPS.map(r => { const ns = S.needs.filter(n => n.rep === r); const c = new Set(ns.flatMap(n => findsForNeed(n.id).map(f => f.id))).size; return `<div class="row between" style="border-top:1px solid var(--line);padding-top:10px"><div><b>${esc(r)}</b><div class="small muted">${plural(ns.length, 'client')}, ${plural(c, 'idea')}</div></div><div class="row"><button class="btn sm ghost" data-act="export" data-k="repxlsx" data-v="${esc(r)}" ${ns.length ? '' : 'disabled'}>Excel</button><button class="btn sm ghost" data-act="export" data-k="repzip" data-v="${esc(r)}" ${ns.length ? '' : 'disabled'}>Photo ZIP</button></div></div>`; }).join('')}
+    ${REPS.map(rp => { const mine = rows().filter(x => x.rep === rp), ok = repRows(rp).length, c = new Set(mine.flatMap(x => findsForRow(x).map(f => f.id))).size; return `<div class="row between" style="border-top:1px solid var(--line);padding-top:10px"><div><b>${esc(rp)}</b><div class="small muted">${plural(mine.length, 'client')}, ${mine.filter(x => x.need).length} sent their list, ${plural(c, 'idea')}</div></div><div class="row"><button class="btn sm ghost" data-act="export" data-k="repxlsx" data-v="${esc(rp)}" ${ok ? '' : 'disabled'}>Excel</button><button class="btn sm ghost" data-act="export" data-k="repzip" data-v="${esc(rp)}" ${ok ? '' : 'disabled'}>Photo ZIP</button></div></div>`; }).join('')}
+  </div>
+  <div class="card stack"><h2>Clients and showcases</h2><p class="muted small" style="margin:0">Who sent their list, who's still waiting (priority clients up top on the Follow up sheet), every showcase RSVP with headcounts, and every wish list.</p>
+    <div class="row"><button class="btn sm" data-act="export" data-k="clientsxlsx">Client status Excel</button></div>
   </div>
   <div class="card stack"><h2>Trend report</h2><p class="muted small" style="margin:0">The tally and every find, ready for Morgan. The ZIP sorts photos into a folder per trend, with report picks marked.</p>
     <div class="row"><button class="btn sm" data-act="export" data-k="trendxlsx">Trend tally Excel</button><button class="btn sm ghost" data-act="export" data-k="trendzip">Trend photos ZIP</button></div>
   </div>
-  ${S.live ? '' : `<p class="small muted" style="margin:-4px 4px 0">Downloads can be blocked inside a preview window. They work on the live app.</p>`}
-  <div class="card stack"><h2>Client ask links</h2><p class="muted small" style="margin:0">Each Branding Specialist sends their own link the week of December 14. Answers land on the Needs tab with their name on them.</p>
+  ${LIVE_APP ? '' : `<p class="small muted" style="margin:-4px 4px 0">Downloads can be blocked inside a preview window. They work on the live app.</p>`}
+  <div class="card stack"><h2>Showcases</h2><p class="muted small" style="margin:0">These show on the client form so clients can RSVP while they send their list. Leave a name blank to hide it.</p>
+    ${S.showcases.map((x, i) => `<div class="two wide-left"><label class="f"><span>Showcase name</span><input type="text" id="sc-name-${i}" data-sc="${i}" data-k="name" value="${esc(x.name)}" autocomplete="off"></label><label class="f"><span>Date</span><input type="text" id="sc-date-${i}" data-sc="${i}" data-k="date" value="${esc(x.date)}" placeholder="Thu, Feb 18" autocomplete="off"></label></div>`).join('')}
+    <div class="row"><button class="btn sm" data-act="save-showcases">Save showcases</button></div>
+  </div>
+  <div class="card stack"><h2>Client ask links</h2><p class="muted small" style="margin:0">Each Branding Specialist sends their own link the week of December 14. For an exact match, use a client's personal link from the Clients tab instead. It fills in their name for them. Answers land on the Clients tab.</p>
     ${linkable ? REPS.map(r => `<div class="stack" style="gap:6px"><b class="small">${esc(r)}</b><div class="row" style="flex-wrap:nowrap"><div class="linkbox grow">${esc(base + '?ask=' + encodeURIComponent(r))}</div><button class="btn sm ghost" data-act="copy" data-v="${esc(base + '?ask=' + encodeURIComponent(r))}">Copy</button></div></div>`).join('') : `<p class="small" style="margin:0">Links appear here once the app is on GitHub Pages. Each one ends in <span class="code">?ask=Name</span>.</p>`}
     <button class="btn line" data-act="ask-preview">Preview the client ask</button>
   </div>
@@ -716,8 +1013,8 @@ function viewMore() {
     <div class="row"><input type="text" id="more-newtrend" class="grow" style="flex:1" placeholder="Add a trend" aria-label="Add a trend"><button class="btn sm ghost" data-act="add-trend-list">Add</button></div>
   </div>
   <div class="card stack"><h2>This device</h2>
-    <p class="small" style="margin:0">Signed in as <b>${esc(S.user)}</b>. ${S.live ? 'Live: everyone on the team sees finds as they are saved.' : 'Demo mode: nothing leaves this device.'}</p>
-    <div class="row"><button class="btn sm ghost" data-act="switch-user">Switch person</button>${S.live ? '' : (S.confirm === 'reset' ? `<button class="btn sm danger" data-act="reset-demo">Yes, reset sample data</button><button class="btn sm line" data-act="confirm-clear">Keep it</button>` : `<button class="btn sm line" data-act="confirm" data-v="reset">Reset sample data</button>`)}</div>
+    <p class="small" style="margin:0">Signed in as <b>${esc(S.user)}</b>. ${!LIVE_APP ? 'Demo mode: nothing leaves this device.' : (S.localMode ? 'Not connected: new finds are saved on this phone until the app connects.' : 'Live: everyone on the team sees finds as they are saved.')}</p>
+    <div class="row"><button class="btn sm ghost" data-act="switch-user">Switch person</button>${LIVE_APP ? '' : (S.confirm === 'reset' ? `<button class="btn sm danger" data-act="reset-demo">Yes, reset sample data</button><button class="btn sm line" data-act="confirm-clear">Keep it</button>` : `<button class="btn sm line" data-act="confirm" data-v="reset">Reset sample data</button>`)}</div>
     <p class="small muted" style="margin:0">PPAI Roundup v${APP_VERSION}</p>
   </div></div>`;
 }
@@ -725,13 +1022,13 @@ function viewMore() {
 function viewSheet() {
   const sh = S.sheet; if (!sh) return '';
   const f = S.finds.find(x => x.id === sh.id); if (!f) return '';
-  const clients = (f.clients || []).map(id => needById(id)).filter(Boolean);
+  const clients = [...new Set((f.clients || []).map(rowByTag).filter(Boolean))];
   return `<div class="scrim" data-act="close-sheet"><div class="sheet stack" role="dialog" aria-modal="true" aria-label="Find details" data-stop="1">
     <div class="row between"><span class="code">${esc(f.code)}</span><button class="btn sm ghost" data-act="close-sheet">Close</button></div>
     ${f.photo ? `<img class="big" src="${f.photo}" alt="${esc(f.item || f.vendor)}">` : ''}
     <div><h2>${f.pick ? '<span class="star">★ </span>' : ''}${esc(f.item || 'Untitled find')}</h2><p class="muted" style="margin:4px 0 0">${esc(f.vendor)}${f.booth ? ', booth ' + esc(f.booth) : ''}</p></div>
-    <dl class="kv">${f.price ? `<dt>Price</dt><dd>${esc(f.price)}</dd>` : ''}${f.special ? `<dt>Special</dt><dd>${esc(f.special)}</dd>` : ''}${f.notes ? `<dt>Notes</dt><dd>${esc(f.notes)}</dd>` : ''}
-    <dt>Clients</dt><dd>${clients.length ? clients.map(n => `<span class="tag">${esc(n.company)} (${esc(n.rep)})</span>`).join('') : '<span class="muted">None yet</span>'}</dd>
+    <dl class="kv">${f.price ? `<dt>Price</dt><dd>${esc(f.price)}</dd>` : ''}${f.minQty ? `<dt>Minimum</dt><dd>${esc(f.minQty)}</dd>` : ''}${f.special ? `<dt>Special</dt><dd>${esc(f.special)}</dd>` : ''}${f.notes ? `<dt>Notes</dt><dd>${esc(f.notes)}</dd>` : ''}
+    <dt>Clients</dt><dd>${clients.length ? clients.map(n => `<span class="tag">${esc(n.company)}${n.rep ? ` (${esc(n.rep)})` : ''}</span>`).join('') : '<span class="muted">None yet</span>'}</dd>
     ${getColors(f) ? `<dt>Colors</dt><dd>${esc(colorText(f))}</dd>` : ''}
     <dt>Trends</dt><dd>${(f.trends || []).length ? f.trends.map(t => `<span class="tag t">${esc(t)}</span>`).join('') : '<span class="muted">None yet</span>'}</dd>
     <dt>Snapped</dt><dd>${esc(f.by || '')}, ${esc(fmtTime(f.created))}</dd></dl>
@@ -742,31 +1039,43 @@ function viewSheet() {
 
 function render() {
   if (!S.ready) return;
+  ROWS = null;
   const ae = document.activeElement;
-  if (ae && ae.matches && ae.matches('input[type=text],input[type=email],input[type=search],textarea') && S.live) { S.pending = true; return; }
+  if (ae && ae.matches && ae.matches('input[type=text],input[type=email],input[type=search],textarea') && S.live && ae.id !== 'client-search' && ae.id !== 'snap-clientq') { S.pending = true; return; }
+  const fid = ae && ae.id && ae.matches && ae.matches('input,textarea') ? ae.id : null;
+  let sel = null; try { sel = fid ? [ae.selectionStart, ae.selectionEnd] : null; } catch (e) {}
   S.pending = false;
   const app = $('#app');
-  if (ASK_REP || S.askPreview) { app.innerHTML = viewAsk(); return; }
+  if (IS_ASK || S.askPreview) { app.innerHTML = viewAsk(); return; }
   if (!S.unlocked || !S.user) { app.innerHTML = viewGate(); return; }
   if (!S.form) S.form = newItemForm();
-  const views = { snap: viewSnap, needs: viewNeeds, trends: viewTrends, finds: viewFinds, more: viewMore };
-  const tabs = [['snap', 'Snap'], ['needs', 'Needs'], ['trends', 'Trends'], ['finds', 'Finds'], ['more', 'Export']];
+  const views = { snap: viewSnap, needs: viewClients, trends: viewTrends, finds: viewFinds, more: viewMore };
+  const tabs = [['snap', 'Snap'], ['needs', 'Clients'], ['trends', 'Trends'], ['finds', 'Finds'], ['more', 'Export']];
   app.innerHTML = header() + demoBanner() + `<main class="gutter"><div class="wrap">${views[S.tab]()}</div></main>
   <nav class="tabs gutter" aria-label="Sections"><div class="wrap">${tabs.map(([k, l]) => `<button class="${k === 'snap' ? 'snap ' : ''}${S.tab === k ? 'on' : ''}" data-act="tab" data-v="${k}" aria-current="${S.tab === k ? 'page' : 'false'}">${k === 'snap' ? `<span class="dot">${ICON.snap}</span>` : ICON[k]}${l}</button>`).join('')}</div></nav>` + viewSheet();
+  if (fid) { const n = document.getElementById(fid); if (n && n !== document.activeElement) { n.focus({ preventScroll: true }); try { if (sel && sel[0] != null) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
 }
 
 /* ---------- events ---------- */
+let qTimer;
 document.addEventListener('input', e => {
+  if (e.target.id === 'client-search') { S.clientQ = e.target.value; clearTimeout(qTimer); qTimer = setTimeout(render, 150); return; }
+  if (e.target.id === 'snap-clientq') { S.form.clientQ = e.target.value; clearTimeout(qTimer); qTimer = setTimeout(render, 150); return; }
+  const sc = e.target.getAttribute && e.target.getAttribute('data-sc');
+  if (sc != null) { const x = S.showcases[Number(sc)]; if (x) x[e.target.getAttribute('data-k')] = e.target.value; return; }
   const b = e.target.getAttribute && e.target.getAttribute('data-bind'); if (!b) return;
   const [obj, key] = b.split('.'); if (S[obj]) S[obj][key] = e.target.value;
 });
 document.addEventListener('focusout', () => { if (S.pending) setTimeout(() => { const ae = document.activeElement; if (!ae || !ae.matches || !ae.matches('input,textarea')) render(); }, 50); });
 document.addEventListener('change', e => {
   if (e.target.id === 'find-filter') { S.findFilter = e.target.value; render(); }
+  if (e.target.id === 'import-text') render();
+  if (e.target.id === 'import-file') { const file = e.target.files && e.target.files[0]; if (file) readImportFile(file); }
 });
 document.addEventListener('submit', e => { if (e.target.id === 'askForm') { e.preventDefault(); submitAsk(); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'snap-newtrend') { e.preventDefault(); act('add-trend'); }
+  if (e.key === 'Enter' && e.target.id === 'snap-clientq') { e.preventDefault(); const q = lower(S.form.clientQ); const hit = q && rows().find(x => lower(x.company) === q); if (hit) act('tog-client', hit.key); else if (q) act('add-client'); }
   if (e.key === 'Enter' && e.target.id === 'more-newtrend') { e.preventDefault(); act('add-trend-list'); }
   if (e.key === 'Enter' && e.target.id === 'gate-other') { e.preventDefault(); act('gate-go'); }
   if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); }
@@ -797,6 +1106,7 @@ async function act(a, v, el) {
     }
     case 'switch-user': S.unlocked = false; S.gate = { name: '', other: '' }; LS.del('ppai_unlocked'); render(); break;
     case 'ask-preview': S.askPreview = true; S.askDone = false; S.ask = newAsk(''); render(); window.scrollTo({ top: 0 }); break;
+    case 'ask-show': { const sh = S.ask.showcase; if (v === 'none') S.ask.showcase = sh.includes('none') ? [] : ['none']; else { const i = sh.indexOf(v); S.ask.showcase = i >= 0 ? sh.filter(x => x !== v) : sh.filter(x => x !== 'none').concat(v); } render(); break; }
     case 'ask-close': S.askPreview = false; S.askDone = false; if (S.unlocked) S.tab = 'needs'; render(); window.scrollTo({ top: 0 }); break;
     case 'ask-again': S.askDone = false; S.ask = newAsk(''); render(); break;
     case 'ask-pick': {
@@ -807,7 +1117,7 @@ async function act(a, v, el) {
     }
     case 'photo': $('#fileIn').click(); break;
     case 'photo-clear': f.photo = null; f.colors = null; render(); break;
-    case 'tog-client': { const i = f.clients.indexOf(v); if (i >= 0) f.clients.splice(i, 1); else f.clients.push(v); render(); break; }
+    case 'tog-client': { const x = rowByKey(v), ids = x ? tagIds(x) : [v]; if (f.clients.some(id => ids.includes(id))) f.clients = f.clients.filter(id => !ids.includes(id)); else { f.clients.push(v); f.clientQ = ''; } render(); break; }
     case 'tog-trend': { const i = f.trends.indexOf(v); if (i >= 0) f.trends.splice(i, 1); else f.trends.push(v); render(); break; }
     case 'tog-pick': f.pick = el.checked; break;
     case 'add-trend': {
@@ -819,9 +1129,30 @@ async function act(a, v, el) {
     case 'del-trend': await store.setTrends(S.trends.filter(t => t !== v)); render(); break;
     case 'save': saveForm(); break;
     case 'cancel-edit': S.form = newItemForm(); render(); break;
-    case 'need-rep': S.needRep = v; render(); break;
+    case 'client-rep': S.clientRep = v; render(); break;
+    case 'client-status': S.clientStatus = v; render(); break;
+    case 'tog-priority': { const c = allClients().find(x => x.id === v); if (!c) break; const base = Object.assign({}, c); delete base.legacy; try { await store.save('clients', Object.assign(base, { priority: !c.priority })); } catch (e) { toast('Not saved: ' + e.message); } render(); break; }
+    case 'copy-client-link': { const c = allClients().find(x => x.id === v); if (!c) break; const url = clientLink(c); try { await navigator.clipboard.writeText(url); toast(`Copied ${c.company}'s personal link.`); } catch (e) { toast(url); } break; }
+    case 'add-from-need': { const n = S.needs.find(x => x.id === v); if (!n) break; try { const c = { id: uid(), company: n.company, contact: n.contact, email: n.email, rep: n.rep, priority: false, created: Date.now() }; await store.save('clients', c); await store.save('needs', Object.assign({}, n, { clientId: c.id })); toast(`${n.company} is on the client list.`); } catch (e) { toast('Not saved: ' + e.message); } render(); break; }
+    case 'del-client': try { if (S.clients.some(x => x.id === v)) await store.remove('clients', v); else await store.remove('needs', v); S.confirm = null; render(); toast('Removed from the client list.'); } catch (e) { toast('Not removed: ' + e.message); } break;
+    case 'import-open': S.imp.open = true; render(); break;
+    case 'import-close': S.imp = { open: false, text: '' }; render(); break;
+    case 'import-run': importClients(); break;
+    case 'save-showcases': try { await store.setShowcases(S.showcases.map(x => ({ id: x.id, name: (x.name || '').trim(), date: (x.date || '').trim() }))); toast('Showcases saved.'); render(); } catch (e) { toast('Not saved: ' + e.message); } break;
     case 'toggle-need': S.openNeed = S.openNeed === v ? null : v; render(); break;
-    case 'snap-for': S.form = newItemForm(); S.form.clients = [v]; S.tab = 'snap'; render(); window.scrollTo({ top: 0 }); toast(`Tagging to ${(needById(v) || {}).company}.`); break;
+    case 'add-client': {
+      const name = (f.clientQ || '').trim(); if (!name) return toast('Type the company name first.');
+      const rep = f.newClientRep || (REPS.includes(S.user) ? S.user : '');
+      const hit = rows().find(x => norm(x.company) === norm(name));
+      if (hit) { if (!f.clients.some(id => tagIds(hit).includes(id))) f.clients.push(hit.key); f.clientQ = ''; render(); toast(`${hit.company} is already listed. Tagged.`); break; }
+      try {
+        const c = { id: uid(), company: name, contact: '', email: '', rep, priority: false, addedBy: S.user || '', created: Date.now() };
+        await store.save('clients', c);
+        f.clients.push(c.id); f.clientQ = ''; render(); toast(`Added ${name} to the client list and tagged this find.`);
+      } catch (e) { toast('Not saved: ' + e.message); }
+      break;
+    }
+    case 'snap-for': S.form = newItemForm(); S.form.clients = [v]; S.tab = 'snap'; render(); window.scrollTo({ top: 0 }); toast(`Tagging to ${(rowByKey(v) || {}).company}.`); break;
     case 'open-trend': if (el.tagName === 'IMG') break; S.openTrend = S.openTrend === v ? null : v; render(); break;
     case 'open-find': S.sheet = { id: v, confirm: false }; render(); break;
     case 'color-day': S.colorDay = v || ''; S.openColor = null; render(); break;
@@ -830,20 +1161,28 @@ async function act(a, v, el) {
     case 'sheet-confirm': S.sheet.confirm = true; render(); break;
     case 'sheet-unconfirm': S.sheet.confirm = false; render(); break;
     case 'del-find': try { await store.remove('finds', v); S.sheet = null; render(); toast('Deleted.'); } catch (e) { toast('Not deleted: ' + e.message); } break;
-    case 'edit-find': { const x = S.finds.find(y => y.id === v); if (!x) break; S.form = Object.assign(newItemForm(), { id: x.id, code: x.code, photo: x.photo, colors: getColors(x), vendor: x.vendor || '', booth: x.booth || '', item: x.item || '', price: x.price || '', special: x.special || '', notes: x.notes || '', clients: (x.clients || []).slice(), trends: (x.trends || []).slice(), pick: !!x.pick }); S.sheet = null; S.tab = 'snap'; render(); window.scrollTo({ top: 0 }); break; }
+    case 'edit-find': { const x = S.finds.find(y => y.id === v); if (!x) break; S.form = Object.assign(newItemForm(), { id: x.id, code: x.code, photo: x.photo, colors: getColors(x), vendor: x.vendor || '', booth: x.booth || '', item: x.item || '', price: x.price || '', minQty: x.minQty || '', special: x.special || '', notes: x.notes || '', clients: (x.clients || []).slice(), trends: (x.trends || []).slice(), pick: !!x.pick }); S.sheet = null; S.tab = 'snap'; render(); window.scrollTo({ top: 0 }); break; }
     case 'export': runExport(el.getAttribute('data-k'), v); break;
     case 'copy': try { await navigator.clipboard.writeText(v); toast('Link copied.'); } catch (e) { const box = el.parentElement.querySelector('.linkbox'); if (box) { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Selected. Copy it from there.'); } break;
     case 'confirm': S.confirm = v; render(); break;
     case 'confirm-clear': S.confirm = null; render(); break;
-    case 'reset-demo': S.confirm = null; seedDemo(); S.form = newItemForm(); render(); backfillColors(); toast('Sample data is back.'); break;
+    case 'reset-demo': if (LIVE_APP) break; S.confirm = null; seedDemo(); S.form = newItemForm(); render(); backfillColors(); toast('Sample data is back.'); break;
   }
 }
 
 (async function boot() {
-  if (ASK_REP) S.ask = newAsk(REPS.includes(ASK_REP) ? ASK_REP : '');
+  if (IS_ASK) S.ask = newAsk(REPS.includes(ASK_REP) ? ASK_REP : '');
   await store.init();
+  if (IS_ASK && ASK_CLIENT) {
+    const c = S.askClient || S.clients.find(x => x.id === ASK_CLIENT);
+    if (c) Object.assign(S.ask, { company: c.company || '', contact: c.contact || '', email: c.email || '', clientId: c.id, rep: S.ask.rep || (REPS.includes(c.rep) ? c.rep : '') });
+  }
   render();
   backfillColors();
+  window.addEventListener('online', () => { S.online = true; render(); });
+  window.addEventListener('offline', () => { S.online = false; render(); });
+  /* Keeps the app itself loading with no service (sw.js sits next to this file on GitHub). */
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 })();
 </script>
 </body>
