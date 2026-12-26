@@ -206,9 +206,10 @@ label.f{text-transform:uppercase;letter-spacing:.07em;font-size:12px}
 <div id="app"></div>
 <div id="toast" class="toast" hidden></div>
 <input type="file" id="fileIn" accept="image/*" capture="environment" class="visually-hidden" aria-label="Take a photo">
+<input type="file" id="fileMulti" accept="image/*" multiple class="visually-hidden" aria-label="Add several photos">
 <script>
 /* PPAI Roundup: TORO's PPAI Expo 2027 show app (fork of Brandabulls Live!) */
-const APP_VERSION = '2026.11.30-f';
+const APP_VERSION = '2026.12.26-b';
 const LOGO = 'data:image/png;base64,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';
 
 /* Firebase project: ppai-roundup (separate from toro-showcase). Set to null for demo mode. */
@@ -247,7 +248,7 @@ const ASK_CLIENT = QS.get('c') || '';
 const S = {
   needs: [], finds: [], clients: [], trends: STARTER_TRENDS.slice(), showcases: DEFAULT_SHOWCASES.map(x => Object.assign({}, x)), askClient: null,
   live: false, localMode: false, askError: false, ready: false, online: navigator.onLine !== false, offlineOK: false, pendingIds: new Set(), hadPending: false,
-  user: LS.get('ppai_user', null), unlocked: !!LS.get('ppai_unlocked', false),
+  booth: LS.get('ppai_booth', null), user: LS.get('ppai_user', null), unlocked: !!LS.get('ppai_unlocked', false),
   tab: 'snap', form: null, ask: null, askDone: false, askPreview: false,
   clientRep: 'all', clientStatus: 'all', clientQ: '', imp: { open: false, text: '' }, findFilter: 'all', openTrend: null, openNeed: null, colorDay: '', openColor: null,
   sheet: null, gate: { name: '', other: '' }, confirm: null, saving: false, pending: false
@@ -257,6 +258,7 @@ const S = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const endDot = t => /[.!?]$/.test(t) ? t : t + '.';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
 const slug = s => String(s || '').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, ' ').slice(0, 40) || 'item';
 const fmtTime = ts => { try { return new Date(ts).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
@@ -581,6 +583,7 @@ async function addTrend(name) {
 async function saveForm() {
   if (S.saving) return;
   const f = S.form;
+  if (!f.id) { if (!S.booth) return toast('Pick the booth first.'); f.vendor = S.booth.vendor; f.booth = S.booth.booth || ''; }
   if (!f.vendor.trim()) return toast('Add the vendor name first.');
   if (!f.photo && !f.item.trim()) return toast('Add a photo or an item name.');
   S.saving = true; render();
@@ -589,8 +592,8 @@ async function saveForm() {
     const obj = Object.assign({}, prev, { id: f.id || uid(), code: f.code || newCode(), photo: f.photo || null, colors: f.photo ? (f.colors || null) : null, vendor: f.vendor.trim(), booth: f.booth.trim(), item: f.item.trim(), price: f.price.trim(), minQty: (f.minQty || '').trim(), special: f.special.trim(), notes: f.notes.trim(), clients: f.clients.slice(), trends: f.trends.slice(), pick: !!f.pick, by: prev.by || S.user, created: prev.created || Date.now() });
     await store.save('finds', obj);
     const later = S.localMode ? " It's on this phone and uploads when the app connects." : (S.live && !navigator.onLine ? ' No service, so it uploads when you have signal.' : '');
-    toast(f.id ? `Updated ${obj.code}.${later}` : `Saved ${obj.code}.${later || ' Same booth is ready for the next one.'}`);
-    S.form = newItemForm(obj.vendor, obj.booth);
+    toast(f.id ? `Updated ${obj.code}.${later}` : `Saved ${obj.code} to ${endDot(obj.vendor)}${later || ' Ready for the next one.'}`);
+    S.form = newItemForm();
   } catch (e) { toast('Not saved: ' + e.message); }
   S.saving = false; render(); window.scrollTo({ top: 0 });
 }
@@ -704,18 +707,16 @@ function findRow(f, n) {
 }
 function needRow(n) {
   const rw = rowByTag(n.id);
-  return { 'Client': n.company, 'Contact': n.contact, 'Email': n.email, 'Branding Specialist': n.rep, 'Categories': (n.categories || []).join(', '), 'Budget per piece': n.budget, 'Quantity': n.qty, 'Projects': n.projects, 'In-hands date': n.inHands, 'Vibe': (n.vibes || []).join(', '), 'Notes': n.notes, 'Showcase': showcaseText(n), 'Wants to see': n.showWants || '', 'Sent on': fmtTime(n.created), 'Ideas tagged': rw ? findsForRow(rw).length : 0 };
+  return { 'Client': n.company, 'Contact': n.contact, 'Email': n.email, 'Branding Specialist': n.rep, 'Categories': (n.categories || []).join(', '), 'Budget per piece': n.budget, 'Quantity': n.qty, 'Projects': n.projects, 'In-hands date': n.inHands, 'Vibe': (n.vibes || []).join(', '), 'Notes': n.notes, 'Sent on': fmtTime(n.created), 'Ideas tagged': rw ? findsForRow(rw).length : 0 };
 }
 function clientRow(r) {
-  return { 'Client': r.company, 'Contact': r.contact, 'Email': r.email, 'Branding Specialist': r.rep, 'Priority': r.priority ? 'Yes' : '', 'Status': statusText(r), 'Sent on': r.need ? fmtTime(r.need.created) : '', 'Showcase': r.need ? showcaseText(r.need) : '', 'Ideas tagged': findsForRow(r).length };
+  return { 'Client': r.company, 'Contact': r.contact, 'Email': r.email, 'Branding Specialist': r.rep, 'Priority': r.priority ? 'Yes' : '', 'Status': statusText(r), 'Sent on': r.need ? fmtTime(r.need.created) : '', 'Ideas tagged': findsForRow(r).length };
 }
 function clientsWorkbook() {
   const all = rows().slice().sort((a, b) => (a.rep || 'zz').localeCompare(b.rep || 'zz') || a.company.localeCompare(b.company));
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, sheetFrom(all.filter(r => r.priority && !r.need).map(clientRow), 'Every priority client has sent their list.'), 'Follow up');
   XLSX.utils.book_append_sheet(wb, sheetFrom(all.map(clientRow), 'No clients yet.'), 'All clients');
-  const rsvps = wishLists().filter(n => (n.showcase || []).length && !(n.showcase || []).includes('none'));
-  XLSX.utils.book_append_sheet(wb, sheetFrom(rsvps.map(n => ({ 'Client': n.company, 'Contact': n.contact, 'Email': n.email, 'Branding Specialist': n.rep, 'Showcase': (n.showcase || []).map(id => { const x = S.showcases.find(y => y.id === id); return x ? showcaseLabel(x) : id; }).join(' and '), 'Headcount': n.headcount || '', 'Wants to see': n.showWants || '' })), 'No showcase RSVPs yet.'), 'Showcase RSVPs');
   XLSX.utils.book_append_sheet(wb, sheetFrom(wishLists().map(needRow), 'No wish lists yet.'), 'Wish lists');
   return wb;
 }
@@ -750,7 +751,7 @@ async function runExport(kind, rep) {
     ROWS = null;
     toast('Building your file...');
     await loadScript(LIBS.xlsx);
-    if (kind === 'clientsxlsx') return download(wbBlob(clientsWorkbook()), 'PPAI27 clients and showcase RSVPs.xlsx');
+    if (kind === 'clientsxlsx') return download(wbBlob(clientsWorkbook()), 'PPAI27 client status.xlsx');
     if (kind === 'repxlsx') return download(wbBlob(repWorkbook(rep)), `PPAI27 ${rep} packet.xlsx`);
     if (kind === 'trendxlsx') return download(wbBlob(trendWorkbook()), 'PPAI27 trend tally.xlsx');
     await loadScript(LIBS.zip);
@@ -759,7 +760,7 @@ async function runExport(kind, rep) {
       zip.file(`PPAI27 ${rep} packet.xlsx`, XLSX.write(repWorkbook(rep), { type: 'array', bookType: 'xlsx' }));
       repRows(rep).forEach(rw => {
         const n = rw.need || {}, dir = zip.folder(slug(rw.company)), fs = findsForRow(rw);
-        dir.file('notes.txt', [`${rw.company}${rw.contact ? ` (${rw.contact})` : ''}`, `Status: ${statusText(rw)}`, rw.need ? `Asked for: ${(n.categories || []).join(', ')}` : '', rw.need ? `Budget: ${n.budget || 'n/a'}   Qty: ${n.qty || 'n/a'}` : '', n.projects ? `Project: ${n.projects}${n.inHands ? ' by ' + fmtDate(n.inHands) : ''}` : '', rw.need && showcaseText(n) ? `Showcase: ${showcaseText(n)}` : '', '', ...fs.map(f => `${f.code}  ${f.vendor} booth ${f.booth}  ${f.item}${f.price ? '  ' + f.price : ''}${f.minQty ? '  MIN ' + f.minQty : ''}${f.special ? '  SPECIAL: ' + f.special : ''}${f.notes ? '  ' + f.notes : ''}`)].filter(l => l !== null).join('\n'));
+        dir.file('notes.txt', [`${rw.company}${rw.contact ? ` (${rw.contact})` : ''}`, `Status: ${statusText(rw)}`, rw.need ? `Asked for: ${(n.categories || []).join(', ')}` : '', rw.need ? `Budget: ${n.budget || 'n/a'}   Qty: ${n.qty || 'n/a'}` : '', n.projects ? `Project: ${n.projects}${n.inHands ? ' by ' + fmtDate(n.inHands) : ''}` : '', '', ...fs.map(f => `${f.code}  ${f.vendor} booth ${f.booth}  ${f.item}${f.price ? '  ' + f.price : ''}${f.minQty ? '  MIN ' + f.minQty : ''}${f.special ? '  SPECIAL: ' + f.special : ''}${f.notes ? '  ' + f.notes : ''}`)].filter(l => l !== null).join('\n'));
         fs.forEach(f => { if (f.photo) dir.file(photoFile(f), f.photo.split(',')[1], { base64: true }); });
       });
       return download(await zip.generateAsync({ type: 'blob' }), `PPAI27 ${rep} packet.zip`);
@@ -812,7 +813,7 @@ function viewAsk() {
   const top = (S.askPreview ? `<div class="preview-bar gutter"><div class="wrap">This is what clients see.<button data-act="ask-close">Back to the app</button></div></div>` : '') + header('Going shopping for you');
   const going = a.showcase.length && !a.showcase.includes('none');
   if (S.askError) return top + `<main class="ask gutter"><div class="wrap stack"><div class="card stack"><h2>We can't connect right now</h2><p style="margin:0">Check your internet connection. This page will try again on its own, or you can refresh it in a minute.</p></div></div></main>`;
-  if (S.askDone) return top + `<main class="ask gutter"><div class="wrap stack"><div class="hero-ask"><h2>Your list is in our cart!</h2><p>${esc(a.rep || 'Your Branding Specialist')} will have it in hand on the show floor in Las Vegas. Watch for fresh ideas after the show${going ? ', and we\'ll save you a spot at the showcase' : ''}.</p></div>${S.askPreview ? `<button class="btn line block" data-act="ask-again">Fill out another</button>` : ''}</div></main>`;
+  if (S.askDone) return top + `<main class="ask gutter"><div class="wrap stack"><div class="hero-ask"><h2>Your list is in our cart!</h2><p>${esc(a.rep || 'Your Branding Specialist')} will have it in hand on the show floor in Las Vegas. Watch for fresh ideas after the show.</p></div>${S.askPreview ? `<button class="btn line block" data-act="ask-again">Fill out another</button>` : ''}</div></main>`;
   const scs = S.showcases.filter(x => x.name);
   const pills = (key, opts, multi) => `<div class="chips">${opts.map(o => { const on = multi ? a[key].includes(o) : a[key] === o; return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="ask-pick" data-k="${key}" data-v="${esc(o)}" data-multi="${multi ? 1 : 0}" aria-pressed="${on}">${esc(o)}</button>`; }).join('')}</div>`;
   return top + `<main class="ask gutter"><div class="wrap stack">
@@ -829,11 +830,6 @@ function viewAsk() {
     <label class="f"><span>Earliest in-hands date</span><input type="date" id="ask-inhands" data-bind="ask.inHands" value="${esc(a.inHands)}"></label></div>
     <div class="stack" style="gap:8px"><span class="eyebrow">Your vibe</span>${pills('vibes', VIBES, true)}</div>
     <label class="f"><span>Must-haves or things to avoid</span><textarea id="ask-notes" data-bind="ask.notes" placeholder="Brand colors, sustainability goals, items you're tired of...">${esc(a.notes)}</textarea></label>
-    ${scs.length ? `<div class="stack showcase-box" style="gap:12px"><div><span class="eyebrow">Come see it in person</span><h3 style="margin-top:4px">Join us at a Brandabulls Live! showcase</h3><p class="small muted" style="margin:4px 0 0">We'll bring the best of Vegas home and set it out for you to see and touch.</p></div>
-      <div class="chips">${scs.map(x => { const on = a.showcase.includes(x.id); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="ask-show" data-v="${esc(x.id)}" aria-pressed="${on}">${esc(showcaseLabel(x))}</button>`; }).join('')}<button type="button" class="chip ${a.showcase.includes('none') ? 'on' : ''}" data-act="ask-show" data-v="none" aria-pressed="${a.showcase.includes('none')}">Can't make it</button></div>
-      ${going ? `<div class="stack" style="gap:8px"><span class="eyebrow">How many from your team?</span>${pills('headcount', HEADS, false)}</div>
-      <label class="f"><span>What would you like to see there?</span><textarea id="ask-showwants" data-bind="ask.showWants" placeholder="Products or categories you want to get your hands on...">${esc(a.showWants)}</textarea></label>` : ''}
-    </div>` : ''}
     <button class="btn block" type="submit" ${S.saving ? 'disabled' : ''}>${S.saving ? 'Sending...' : 'Send my shopping list'}</button>
     <p class="small muted" style="margin:0">Takes about two minutes. We'll only use this to shop for you.</p>
   </form></div></main>`;
@@ -851,14 +847,20 @@ function viewSnap() {
   const ncRep = f.newClientRep || (REPS.includes(S.user) ? S.user : '');
   const tagChip = n => { const on = tagOn(n); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="tog-client" data-v="${esc(n.key)}" aria-pressed="${on}">${n.priority && !n.need ? '★ ' : ''}${esc(n.company)}</button>`; };
   const trendChips = allTrends().map(t => { const on = f.trends.includes(t); return `<button type="button" class="chip ${on ? 'on' : ''}" data-act="tog-trend" data-v="${esc(t)}" aria-pressed="${on}">${esc(t)}</button>`; }).join('');
+  const vlist = `<datalist id="vendorList">${vendors.map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist>`;
+  if (!f.id && !S.booth) return `<div class="stack"><div class="card stack"><div><h2>Which booth are you at?</h2><p class="small muted" style="margin:6px 0 0">Set it once. Every photo you snap files under this booth until you change it.</p></div>
+    <div class="two wide-left"><label class="f"><span>Vendor <b>*</b></span><input type="text" id="booth-vendor" list="vendorList" autocomplete="off"></label>
+    <label class="f"><span>Booth #</span><input type="text" id="booth-num" inputmode="numeric" autocomplete="off"></label></div>${vlist}
+    <button class="btn block" data-act="booth-set">Start at this booth</button></div></div>`;
+  const hereN = S.booth ? S.finds.filter(x => x.vendor === S.booth.vendor && (x.booth || '') === (S.booth.booth || '')).length : 0;
   return `<div class="stack">
-  ${f.id ? `<div class="banner" style="border-radius:10px;border:0"><div class="wrap gutter row between" style="padding-block:8px">Editing ${esc(f.code)}<button class="btn sm ghost" data-act="cancel-edit">Cancel</button></div></div>` : ''}
+  ${f.id ? `<div class="banner" style="border-radius:10px;border:0"><div class="wrap gutter row between" style="padding-block:8px">Editing ${esc(f.code)}<button class="btn sm ghost" data-act="cancel-edit">Cancel</button></div></div>`
+    : `<div class="card row between" style="padding:12px 16px;flex-wrap:nowrap"><div class="grow"><span class="eyebrow">You're at</span><h3 style="margin-top:2px">${esc(S.booth.vendor)}${S.booth.booth ? ` · Booth ${esc(S.booth.booth)}` : ''}</h3><span class="small muted">${plural(hereN, 'find')} here so far</span></div><button class="btn sm ghost" data-act="booth-change">Change booth</button></div>`}
   <div class="card stack">
     ${f.photo ? `<div class="photo-prev"><img src="${f.photo}" alt="Photo of this find"><div class="acts"><button class="btn sm" data-act="photo">Retake</button><button class="btn sm" data-act="photo-clear">Remove</button></div></div>${f.colors ? `<div class="row small" style="gap:8px"><span class="muted">Colors spotted:</span>${Object.entries(f.colors).map(([k, v]) => `<span class="row" style="gap:5px"><span class="sw" style="background:${FAM_HEX[k]}"></span>${esc(k)} ${Math.round(v * 100)}%</span>`).join('')}</div>` : ''}`
-      : `<div class="photo-drop" data-act="photo" role="button" tabindex="0"><span style="width:36px;height:36px">${ICON.snap}</span><strong>Snap the item</strong><span class="small">Camera opens on your phone.</span></div>`}
-    <div class="two wide-left"><label class="f"><span>Vendor <b>*</b></span><input type="text" id="snap-vendor" list="vendorList" data-bind="form.vendor" value="${esc(f.vendor)}" autocomplete="off"></label>
-    <label class="f"><span>Booth #</span><input type="text" id="snap-booth" data-bind="form.booth" value="${esc(f.booth)}" inputmode="numeric" autocomplete="off"></label></div>
-    <datalist id="vendorList">${vendors.map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist>
+      : `<div class="photo-drop" data-act="photo" role="button" tabindex="0"><span style="width:36px;height:36px">${ICON.snap}</span><strong>Snap the item</strong><span class="small">Camera opens on your phone.</span></div>${f.id ? '' : `<button type="button" class="btn sm line" data-act="photos-multi" style="align-self:flex-start">Add several photos at once</button>`}`}
+    ${f.id ? `<div class="two wide-left"><label class="f"><span>Vendor <b>*</b></span><input type="text" id="snap-vendor" list="vendorList" data-bind="form.vendor" value="${esc(f.vendor)}" autocomplete="off"></label>
+    <label class="f"><span>Booth #</span><input type="text" id="snap-booth" data-bind="form.booth" value="${esc(f.booth)}" inputmode="numeric" autocomplete="off"></label></div>${vlist}` : ''}
     <label class="f"><span>Item name or number</span><input type="text" id="snap-item" data-bind="form.item" value="${esc(f.item)}" autocomplete="off"></label>
     <div class="two"><label class="f"><span>Price notes</span><input type="text" id="snap-price" data-bind="form.price" value="${esc(f.price)}" placeholder="Around $12 at 250" autocomplete="off"></label>
     <label class="f"><span>Minimum qty</span><input type="text" id="snap-minqty" data-bind="form.minQty" value="${esc(f.minQty || '')}" placeholder="144" inputmode="numeric" autocomplete="off"></label></div>
@@ -891,7 +893,7 @@ function needDetails(n, fs) {
     ${n.projects ? `<dt>Project</dt><dd>${esc(n.projects)}${n.inHands ? ` <span class="muted">(by ${esc(fmtDate(n.inHands))})</span>` : ''}</dd>` : ''}
     ${(n.vibes || []).length ? `<dt>Vibe</dt><dd>${esc(n.vibes.join(', '))}</dd>` : ''}
     ${n.notes ? `<dt>Notes</dt><dd>${esc(n.notes)}</dd>` : ''}
-    ${sc ? `<dt>Showcase</dt><dd>${esc(sc)}${n.showWants ? ` <span class="muted">(wants to see: ${esc(n.showWants)})</span>` : ''}</dd>` : ''}</dl>`;
+    </dl>`;
 }
 function clientCard(r) {
   const n = r.need, c = r.client, fs = findsForRow(r), open = S.openNeed === r.key;
@@ -933,7 +935,6 @@ function viewClients() {
   const chip = (k, label) => `<button class="chip ${st === k ? 'on' : ''}" data-act="client-status" data-v="${k}">${label}</button>`;
   return `<div class="stack">
   <div class="sumbar"><div class="sum"><b>${sent}</b><span>sent their list</span></div><div class="sum"><b>${wait}</b><span>still waiting</span></div><div class="sum"><b style="color:${prio ? 'var(--warn)' : 'var(--ok)'}">${prio}</b><span>priority, waiting</span></div></div>
-  ${showcaseSummary()}
   ${viewImport()}
   ${all.length ? `<input type="search" id="client-search" value="${esc(S.clientQ)}" placeholder="Search clients" aria-label="Search clients" autocomplete="off">
   <div class="chips">${chip('all', `All ${all.length}`)}${chip('sent', `Sent their list ${sent}`)}${chip('waiting', `Waiting ${all.length - sent}`)}${chip('priority', `★ Priority, waiting ${prio}`)}${extra ? chip('new', `Not on list ${extra}`) : ''}</div>
@@ -993,18 +994,14 @@ function viewMore() {
   <div class="card stack"><h2>Rep packets</h2><p class="muted small" style="margin:0">One packet per Branding Specialist: their clients, the ideas tagged to each one, vendor details and specials. The ZIP adds photos in a folder per client.</p>
     ${REPS.map(rp => { const mine = rows().filter(x => x.rep === rp), ok = repRows(rp).length, c = new Set(mine.flatMap(x => findsForRow(x).map(f => f.id))).size; return `<div class="row between" style="border-top:1px solid var(--line);padding-top:10px"><div><b>${esc(rp)}</b><div class="small muted">${plural(mine.length, 'client')}, ${mine.filter(x => x.need).length} sent their list, ${plural(c, 'idea')}</div></div><div class="row"><button class="btn sm ghost" data-act="export" data-k="repxlsx" data-v="${esc(rp)}" ${ok ? '' : 'disabled'}>Excel</button><button class="btn sm ghost" data-act="export" data-k="repzip" data-v="${esc(rp)}" ${ok ? '' : 'disabled'}>Photo ZIP</button></div></div>`; }).join('')}
   </div>
-  <div class="card stack"><h2>Clients and showcases</h2><p class="muted small" style="margin:0">Who sent their list, who's still waiting (priority clients up top on the Follow up sheet), every showcase RSVP with headcounts, and every wish list.</p>
+  <div class="card stack"><h2>Client status</h2><p class="muted small" style="margin:0">Who sent their list, who's still waiting (priority clients up top on the Follow up sheet), and every wish list.</p>
     <div class="row"><button class="btn sm" data-act="export" data-k="clientsxlsx">Client status Excel</button></div>
   </div>
   <div class="card stack"><h2>Trend report</h2><p class="muted small" style="margin:0">The tally and every find, ready for Morgan. The ZIP sorts photos into a folder per trend, with report picks marked.</p>
     <div class="row"><button class="btn sm" data-act="export" data-k="trendxlsx">Trend tally Excel</button><button class="btn sm ghost" data-act="export" data-k="trendzip">Trend photos ZIP</button></div>
   </div>
   ${LIVE_APP ? '' : `<p class="small muted" style="margin:-4px 4px 0">Downloads can be blocked inside a preview window. They work on the live app.</p>`}
-  <div class="card stack"><h2>Showcases</h2><p class="muted small" style="margin:0">These show on the client form so clients can RSVP while they send their list. Leave a name blank to hide it.</p>
-    ${S.showcases.map((x, i) => `<div class="two wide-left"><label class="f"><span>Showcase name</span><input type="text" id="sc-name-${i}" data-sc="${i}" data-k="name" value="${esc(x.name)}" autocomplete="off"></label><label class="f"><span>Date</span><input type="text" id="sc-date-${i}" data-sc="${i}" data-k="date" value="${esc(x.date)}" placeholder="Thu, Feb 18" autocomplete="off"></label></div>`).join('')}
-    <div class="row"><button class="btn sm" data-act="save-showcases">Save showcases</button></div>
-  </div>
-  <div class="card stack"><h2>Client ask links</h2><p class="muted small" style="margin:0">Each Branding Specialist sends their own link the week of December 14. For an exact match, use a client's personal link from the Clients tab instead. It fills in their name for them. Answers land on the Clients tab.</p>
+  <div class="card stack"><h2>Client ask links</h2><p class="muted small" style="margin:0">Each Branding Specialist sends their own link on Monday, January 4. For an exact match, use a client's personal link from the Clients tab instead. It fills in their name for them. Answers land on the Clients tab.</p>
     ${linkable ? REPS.map(r => `<div class="stack" style="gap:6px"><b class="small">${esc(r)}</b><div class="row" style="flex-wrap:nowrap"><div class="linkbox grow">${esc(base + '?ask=' + encodeURIComponent(r))}</div><button class="btn sm ghost" data-act="copy" data-v="${esc(base + '?ask=' + encodeURIComponent(r))}">Copy</button></div></div>`).join('') : `<p class="small" style="margin:0">Links appear here once the app is on GitHub Pages. Each one ends in <span class="code">?ask=Name</span>.</p>`}
     <button class="btn line" data-act="ask-preview">Preview the client ask</button>
   </div>
@@ -1075,11 +1072,27 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => { if (e.target.id === 'askForm') { e.preventDefault(); submitAsk(); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'snap-newtrend') { e.preventDefault(); act('add-trend'); }
+  if (e.key === 'Enter' && (e.target.id === 'booth-num' || e.target.id === 'booth-vendor')) { e.preventDefault(); act('booth-set'); }
   if (e.key === 'Enter' && e.target.id === 'snap-clientq') { e.preventDefault(); const q = lower(S.form.clientQ); const hit = q && rows().find(x => lower(x.company) === q); if (hit) act('tog-client', hit.key); else if (q) act('add-client'); }
   if (e.key === 'Enter' && e.target.id === 'more-newtrend') { e.preventDefault(); act('add-trend-list'); }
   if (e.key === 'Enter' && e.target.id === 'gate-other') { e.preventDefault(); act('gate-go'); }
   if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('photo-drop')) { e.preventDefault(); act('photo'); }
+});
+$('#fileMulti').addEventListener('change', async e => {
+  const files = [...(e.target.files || [])]; e.target.value = ''; if (!files.length) return;
+  if (!S.booth) return toast('Pick the booth first.');
+  S.saving = true; render(); toast(`Saving ${plural(files.length, 'photo')}...`);
+  let n = 0; const f = S.form;
+  for (const file of files) {
+    try {
+      const photo = await compressPhoto(file), colors = await readColors(photo);
+      await store.save('finds', { id: uid(), code: newCode(), photo, colors, vendor: S.booth.vendor, booth: S.booth.booth || '', item: '', price: '', minQty: '', special: '', notes: '', clients: f.clients.slice(), trends: f.trends.slice(), pick: false, by: S.user, created: Date.now() });
+      n++;
+    } catch (err) { toast('One photo was skipped: ' + err.message); }
+  }
+  S.saving = false; render();
+  toast(`Saved ${plural(n, 'photo')} to ${endDot(S.booth.vendor)} Add item details from the Finds tab anytime.`);
 });
 $('#fileIn').addEventListener('change', async e => {
   const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
@@ -1116,6 +1129,14 @@ async function act(a, v, el) {
       render(); break;
     }
     case 'photo': $('#fileIn').click(); break;
+    case 'photos-multi': $('#fileMulti').click(); break;
+    case 'booth-set': {
+      const vendor = ($('#booth-vendor') || {}).value || '', booth = ($('#booth-num') || {}).value || '';
+      if (!vendor.trim()) return toast('Add the vendor name first.');
+      S.booth = { vendor: vendor.trim(), booth: booth.trim() }; LS.set('ppai_booth', S.booth);
+      render(); window.scrollTo({ top: 0 }); toast(`You're at ${endDot(S.booth.vendor)} Snap away.`); break;
+    }
+    case 'booth-change': S.booth = null; LS.del('ppai_booth'); render(); window.scrollTo({ top: 0 }); break;
     case 'photo-clear': f.photo = null; f.colors = null; render(); break;
     case 'tog-client': { const x = rowByKey(v), ids = x ? tagIds(x) : [v]; if (f.clients.some(id => ids.includes(id))) f.clients = f.clients.filter(id => !ids.includes(id)); else { f.clients.push(v); f.clientQ = ''; } render(); break; }
     case 'tog-trend': { const i = f.trends.indexOf(v); if (i >= 0) f.trends.splice(i, 1); else f.trends.push(v); render(); break; }
